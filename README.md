@@ -53,11 +53,17 @@ The rate is finite exactly when both conditions hold.
 
 This characterization is deterministic given the variational formula and the properties of the local box cost. Theorem 13.1 gives a second test using weak derivatives from rational starting points. Corollary 15.8 shows that finite rate requires $G_e(z,v)\to 0$ as $|v|\to\infty$ at almost every spacetime point $z$.
 
-## Open questions
+## How to cite
 
-- What is the exact joint cost at a fixed nonzero velocity separation? Do two equal-depth constraints always cost more than either one alone?
-- Is square integrability of the velocity profile over spacetime and velocity necessary for finite rate?
-- Does a weak large deviation principle hold with an upper bound for compact sets and a lower bound for all open sets?
+```bibtex
+@misc{ai-lldpdl,
+  author       = {{AI-generated text, unverified}},
+  title        = {Lower tail large deviations of the Directed Landscape},
+  howpublished = {\url{https://github.com/sayan-pq/Lower_tail_metricLDP}},
+  note         = {Produced with AI agents run by S. Das. Version of 28 December 2026},
+  year         = {2026}
+}
+```
 
 ## Building the paper
 
