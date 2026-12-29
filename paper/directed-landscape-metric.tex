@@ -10,7 +10,7 @@
 \definecolor{aqua}{HTML}{D4EFEB}
 \definecolor{slate}{HTML}{567080}
 \usepackage[colorlinks=true,linkcolor=navy,citecolor=pine,urlcolor=pine,
-pdftitle={Metric lower tails of the directed landscape and joint costs on the Airy sheet}]{hyperref}
+pdftitle={Lower tail large deviations of the Directed Landscape}]{hyperref}
 \usepackage{bookmark}
 \setcounter{tocdepth}{1}
 \allowdisplaybreaks[2]
@@ -42,7 +42,7 @@ pdftitle={Metric lower tails of the directed landscape and joint costs on the Ai
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
-\title[Lower tails of the directed landscape]{Metric lower tails of the directed landscape\\ and joint costs on the Airy sheet}
+\title{Lower tail large deviations of the Directed Landscape}
 \date{Research draft, December 2026}
 \subjclass[2020]{Primary 60F10. Secondary 60G60, 60K35}
 \keywords{Directed landscape, metric composition, Airy sheet, lower deviations, optimal paths}
@@ -59,15 +59,17 @@ optimizer and derive a conditional plateau at the middle time.
 For general sources we recover the joint cost of several directions
 from a single Airy sheet. We characterize the metrics of finite
 rate by their short straight increments and give a second criterion
-using derivatives from fixed sources. The cost of a uniform depression
-of the centered sheet determines whether one scalar potential
-suffices to characterize this domain.
+using derivatives from fixed sources. Using temporal black noise and
+spatial reconstruction, we show that the joint cost tends to the
+sum of the separate costs as two groups of velocities move apart.
+Consequently no universal multiple of the scalar action bounds the
+joint cost, even for constraints on one Airy sheet.
 \end{abstract}
 \maketitle
 \noindent\emph{Research status.} This manuscript presents proposed
 proofs for review. The new arguments have not been independently
 verified. The general local energy is defined by a limit, and its
-explicit evaluation for two different directions remains open.
+explicit evaluation at fixed nonzero velocity separation remains open.
 \tableofcontents
 
 \section{Metric ceilings and main results}\label{sec:intro}
@@ -156,21 +158,28 @@ Write $c_*=4\sqrt3/(5\pi)$ and let $J_S$ be the cost in
  P_S(g)=c_*\inf\left\{\int_{\R^2} V^{5/2} :
            V\in C_c^\infty(\R^2),\ V\ge0,\ e_V|_S\le g\right\}.
 \]
-Then $P_S(g)\le J_S(g)$. If strict inequality holds for some finite
-data, it holds for some finite data with all starting times zero
-and all ending times one. More precisely, restricting to such data
-does not change the supremum of $J_S(g)/P_S(g)$ over positive
-denominators. In fact the scalar formula is valid for all finite
-data if and only if
+Then $P_S(g)\le J_S(g)$. Even restricting to finite families $S$
+of pairs with starting time zero and ending time one, we have
+\[
+ \sup_{S,g:\,P_S(g)>0}\frac{J_S(g)}{P_S(g)}=+\infty .
+\]
+Equivalently, we have the divergence
 \[
  \lim_{L\to\infty}\lim_{n\to\infty}
  \frac{-1}{n^2 L}\log\PP\left(
  \sup_{\substack{0\le x\le L\\|v|\le\sqrt L}}
- [L_n(x,0\,;x+v,1)+v^2]\le-1\right)=c_* .
+ [L_n(x,0\,;x+v,1)+v^2]\le-1\right)=+\infty .
 \]
 \end{theorem}
 
-Theorem~\ref{thm:announce} follows from Corollary~\ref{scalar}, Theorem~\ref{thm:ratio} and Corollary~\ref{cor:uniform}.
+The scalar lower bound is Corollary~\ref{scalar}. Theorems~\ref{thm:ratio}
+and~\ref{thm:separation} and Corollaries~\ref{cor:uniform}
+and~\ref{cor:divergent} prove the divergence. The key local result
+is that two groups of directions have asymptotically additive costs
+when their relative velocity tends to infinity. The proof in
+Section~\ref{sec:separation} uses the vanishing of the linear part
+of the temporal noise to separate two contributions to relative entropy.
+
 The single-source formula
 \eqref{potential} and the Airy sheet test in
 Section~\ref{sec:sheet} have distinct long-interval constants.
@@ -207,10 +216,11 @@ For $0\ne V\in C_c^\infty(\R^2)$, $V\ge0$, we obtain
             \int_{\R^2}V^{5/2}\dd z ,
 \]
 where $U_L$ is the cost of the uniform sheet constraint
-\eqref{eq:uniform}. The limit may be infinite. Its finiteness decides
-whether a scalar potential controls the entire finite-rate domain,
-while its equality to $c_*$ decides whether the scalar action gives
-the exact rate. See Section~\ref{sec:scalar-domain}.
+\eqref{eq:uniform}. The limit is infinite by
+Corollary~\ref{cor:divergent}. Thus these smooth potential metrics
+have infinite rate, even though each common-source ceiling that
+they impose has a finite scalar cost. Section~\ref{sec:examples}
+gives examples with a strictly positive finite rate.
 
 \subsection{Relation to the literature}
 The construction and symmetries of the landscape are due to
@@ -220,8 +230,11 @@ $\e^{-3}$. The different costs of positive and negative one-point
 fluctuations in their normalization lead to the obstruction below.
 Our localization argument uses independence for internal metrics
 from Ganguly, Ginsburg and Himwich \cite[Theorem 7.4]{GGH}.
-In particular, quantitative approximate independence of
-\emph{unrestricted} values is unnecessary. At a single deep pin,
+The separation argument also uses their reconstruction theorem
+and the temporal black noise theorem of Himwich and Parekh
+\cite{HP}. Section~\ref{sec:long} compares the one-source result
+with the Airy occupation measure principle of Quastel and
+Rodriguez \cite{QR}. At a single deep pin,
 our conditional prediction concerns a family of nearly optimal
 passages. We discuss its relation to polymer delocalization
 \cite{BGS} after Corollary~\ref{plateau}.
@@ -1250,6 +1263,31 @@ upper limit at most $C_0 b^{5/2}(\int_\delta^1 t^{-2/3}\dd t)^{-3/2}$.
 Send $\delta$ to zero and $b$ to $a$.
 \end{proof}
 
+\subsection{The occupation measure lower bound}
+The coefficient in Proposition~\ref{long} also follows as a lower
+bound from Quastel and Rodriguez \cite[Theorem 1.1]{QR}.
+Take their $t=1$ and their small parameter equal to $1/n$.
+Their stationary lines have heights
+$n^{-2/3}\overline{\mathcal A}_i(n^{1/3}y)$, each of mass $1/n$,
+so the speed is $n^2$. The common-source ceiling forces their
+occupation measure to give zero mass to the open set
+$O=(-L/2,L/2)\times(-a,\infty)$. This is a closed condition in
+the vague topology, by testing against nonnegative continuous
+functions compactly supported in $O$.
+On $O$ every admissible density is zero and the current must vanish
+for finite action. With $\rho_*(z)=\sqrt{(-z)_+}/\pi$, the pressure
+term of \cite[(1.7)]{QR} alone therefore gives
+\[
+ C_L(a)\ \ge\
+ L\int_{-a}^0\frac{2\pi^2}{3}\rho_*(z)^3\dd z
+ =\frac{4}{15\pi}La^{5/2}.
+\]
+This accounts for the extensive term. The preceding argument also
+controls the endpoints and provides a matching upper asymptotic.
+The occupation measure here describes the lines associated to one
+source. To compare multiple directions on the same sheet we use
+the joint noise structure in Section~\ref{sec:separation}.
+
 \section{Reading a local cost from one Airy sheet}\label{sec:sheet}
 A box test observes paths at every time scale and confines them
 spatially. Here we replace it by observations at times zero and one,
@@ -1415,8 +1453,10 @@ $\lambda\delta$ pulls back in law to the test for $P_\lambda$
 on $Q$ at slack $\delta$. Lemma~\ref{box} on the dilated square
 gives the upper bound, and the reciprocal dilation gives the
 reverse. The same reasoning applies to shears using invariance
-after subtracting $d$. Thus the unknown normalized cost is a function
-$F(z)=\kappa(P_{u,a})/(c_*a^{5/2})$. It satisfies
+after subtracting $d$. Write the normalized cost as
+$F(z)=\kappa(P_{u,a})/(c_*a^{5/2})$. Theorem~\ref{thm:separation}
+below gives $F(z)\to2$ as $z\to\infty$. At finite separation
+we have
 \begin{equation}\label{eq:upperF}
  1\le F(z)\le\min\{2,(1+z)^5\}.
 \end{equation}
@@ -1671,9 +1711,9 @@ There is a useful simplification even at a fixed number of slopes.
 For fixed centers $u_i$ and maximum depth $A$, replace each $a_i$
 by $A$. This lowers each affine ceiling, so it can only increase
 the ratio in \eqref{eq:ratios}. After dilation it suffices to test
-lists of unit depth. In particular $F\equiv1$ would settle every
-two-slope list, including pairs of unequal depths. A separate
-argument would still be needed for larger lists.
+lists of unit depth. Section~\ref{sec:separation} shows that
+for each $k$ the worst ratio for a list of length $k$ is exactly
+$k$, as a supremum over the centers.
 
 We now pass from finite ceilings to the rate of a prescribed
 metric. The same ratios will reappear in Section~\ref{sec:scalar-domain},
@@ -2225,7 +2265,9 @@ one almost everywhere and
 \[
  \cP(e)=c_*\int M^{5/2}\le\cI(e).
 \]
-The following conclusions hold for the constant in \eqref{eq:beta}.
+We record both alternatives for the constant in \eqref{eq:beta}
+to isolate the role of the local cost. Corollary~\ref{cor:divergent}
+will establish $\beta=\infty$ for the directed landscape.
 \begin{enumerate}
 \item If $\beta<\infty$, a metric has finite rate exactly when it has a scalar
 majorant, and $\cP(e)\le\cI(e)\le\beta\,\cP(e)$.
@@ -2292,22 +2334,567 @@ by continuity of line integrals on almost every parallel line. Weak lower
 semicontinuity of the norm proves the reverse bound.
 \end{proof}
 
-\subsection{Open questions}
-Is the normalized limit $\beta$ in \eqref{eq:beta} finite?
-By Proposition~\ref{prop:domain}, finiteness is equivalent to the
-existence of a scalar majorant being sufficient for finite rate.
-If the limit is infinite, even a nonzero smooth compactly supported
-nonnegative potential gives a metric of infinite rate. This distinction
-is visible in the comparison functions \eqref{eq:models}.
-On $k$ disjoint caps of height one they give $c_*$ and $kc_*$,
-respectively, by Proposition~\ref{prop:comparison}.
+\section{Asymptotic additivity for widely separated velocities}\label{sec:separation}
+A shear of velocity $v$ is the map $S_v(x,t)=(x+vt,t)$. Write
+\[
+ Q^{[v]}=\{(b-2v,c-bv+v^2):(b,c)\in Q\}.
+\]
+This convention moves a cap center $u$ to $u+v$. Indeed,
+$\ell_{Q^{[v]}}(S_v(x,t))+2vx+v^2t=\ell_Q(x,t)$.
+The same correction turns the metric on a sheared square back
+into a copy in law of the metric on the original square.
 
-Does $\beta$ equal one? In that case $\cI(e)=\cP(e)$ for every
-metric $e$. Conversely, equality for even one $e_V$ with $V$ as
-in \eqref{eq:Vcost} would force $\beta=1$, since $G_{e_V}(z,v)=V(z)$.
-Even a single value $F(z)>1$ in \eqref{eq:upperF} would rule out
-this equality and give finite constraints with a strict excess over
-the scalar prediction.
+\begin{theorem}[Separation of directions]\label{thm:separation}
+For any two fixed finite lists $P,Q$,
+\begin{equation}\label{eq:separation}
+ \boxed{\displaystyle
+ \lim_{|v|\to\infty}\kappa(P\cup Q^{[v]})=\kappa(P)+\kappa(Q).}
+\end{equation}
+In particular, the two-plane function in \eqref{eq:upperF} satisfies
+$\lim_{z\to\infty}F(z)=2$.
+\end{theorem}
+
+The order of limits is essential. The large-box limit with vanishing
+macroscopic slack is taken at each fixed shear. Decorrelation in law
+of a fixed number of passages would give no control of this limit.
+Instead we compare the relative entropies of the two families of
+constraints in a single box under a change of law. A steep strip sees only a
+short time interval of each vertical column. The black noise property
+will show that the entropy spent on these short intervals cannot also
+pay for a persistent change of law on the whole column.
+
+\subsection{A consequence of temporal blackness}\label{sec:temporal}
+Use unscaled coordinates. For $R_M=(0,M)^2$, let $p_M$ be the law
+of its internal metric on the space of continuous fields on ordered
+pairs in $R_M$. Write $H(q\mid p)=\int\log(\dd q/\dd p)\dd q$ for
+relative entropy, infinite unless $q\ll p$. We use the chain rule and
+the formula
+\[
+ H(q\mid p)=\sup_{f}\left(\int f\dd q-\log\int e^f\dd p\right),
+\]
+where $f$ ranges over bounded measurable functions. In particular
+relative entropy decreases under taking a measurable image and is
+jointly convex. For a product reference the entropy dominates the
+sum of the marginal entropies, as is seen by testing sums of
+one-coordinate functions.
+All restrictions below are viewed as random elements
+of standard Borel spaces, with maps defined up to reference null sets.
+Write $\mathcal F(D)$ for the sigma field of the internal metric on $D$.
+For an open subinterval $J$ of $(0,M)$ write
+$\mathcal F_J=\mathcal F((0,M)\times J)$ and use a subscript $J$ for
+restriction of laws.
+
+We use both independence and the join property of
+\cite[Theorem 7.4]{GGH}. Cutting a rectangle horizontally or
+vertically into two rectangles gives independent sigma fields
+whose join is the parent sigma field, modulo null sets. In particular
+$p_M$ is a product in the coordinates of any finite time partition
+$\pi$. This identification also applies to laws absolutely continuous
+with respect to $p_M$. Independence alone would not give this identification.
+
+\begin{lemma}[Fine time partitions]\label{lem:time-product}
+For any $q$ with $H(q\mid p_M)<\infty$, the dyadic partitions $\pi_k$
+of $(0,M)$ satisfy
+\begin{equation}\label{eq:marginal}
+ \lim_{k\to\infty}\sum_{J\in\pi_k}H(q_J\mid p_{M,J})=0.
+\end{equation}
+Suppose instead that $q_i$ varies, is a product over a partition of
+mesh tending to zero, and $\sup_i H(q_i\mid p_M)<\infty$.
+Then $q_i\to p_M$ setwise, that is, against every bounded measurable
+function. The same conclusion holds for mixtures of such product
+laws if the mesh bound is uniform and the mean entropy is bounded.
+\end{lemma}
+\begin{proof}
+For $f\in L^2(p_M)$, the temporal black noise theorem of Himwich
+and Parekh \cite[Theorem 1.10 and Corollary 2.2]{HP} implies
+\[
+ \sum_{J\in\pi_k}\operatorname{Var}_{p_M}
+        \big(\EE_{p_M}[f\mid\mathcal F_J]\big)\longrightarrow0 .
+\]
+Indeed lift $f$ to the full landscape. The projection onto the
+internal slab is dominated in centered $L^2$ norm by the projection
+onto the full spatial slab with the same time interval. Use landscape
+scaling to reduce the time horizon to one. The variance criterion
+extends from a dense class by orthogonality of the centered slab
+projections.
+
+For a bounded density $f=\dd q/\dd p_M$ this proves \eqref{eq:marginal}
+by $H(gp\mid p)\le\int(g-1)^2\dd p$ for probability densities $g$.
+In general split $q$ according to $f\le b$ and $f>b$. If the tail
+mass is $r$, convexity and the product reference bound the contribution
+of the tail to the sum by
+\[
+ rH(q(\cdot\mid f>b)\mid p_M)
+ =\int_{\{f>b\}} f\log f\dd p_M-r\log r .
+\]
+This vanishes as $b\to\infty$. Here and below a zero mass term is omitted.
+
+Entropy sublevels relative to $p_M$ are sequentially compact for
+setwise convergence by uniform integrability and the Dunford--Pettis
+theorem. Let $q$ be any limit point of the product laws. It has finite
+entropy by lower semicontinuity. On any finite collection of time
+intervals separated by positive gaps the restrictions are independent
+under $q$, since eventually they use disjoint partition cells.
+Exhaust the interiors of adjacent dyadic time intervals from within.
+Their fields are generated by these exhaustions, since each pair of
+interior times lies in a smaller interval and time restriction preserves
+internal values. Independence therefore holds on every dyadic partition.
+The join property now gives
+$H(q\mid p_M)=\sum_{J\in\pi_k}H(q_J\mid p_{M,J})$ for every $k$.
+Equation~\eqref{eq:marginal} forces $q=p_M$.
+For each fixed bounded test, convergence is consequently uniform over
+product laws with a fixed entropy bound as the mesh goes to zero,
+by contradiction along a sequence. For mixtures discard components
+of entropy greater than $B$ at a cost in mass at most the mean
+entropy divided by $B$, then let $B\to\infty$.
+\end{proof}
+
+We will split the entropy of a conditional law $q$ on a square.
+For finitely many disjoint time intervals $J_i$ let $q^\circ$ be
+the product of the marginals $q_{J_i}$ and the reference marginals
+in the intervening gaps. The chain rule, or direct integration of
+the logarithms of the densities, gives
+\begin{equation}\label{eq:budget}
+ H(q\mid p_M)=H(q\mid q^\circ)+\sum_i H(q_{J_i}\mid p_{M,J_i}).
+\end{equation}
+The gaps may be subdivided arbitrarily. Thus if $\max_i |J_i|\to0$,
+the product laws in \eqref{eq:budget} have the mesh required in
+Lemma~\ref{lem:time-product}.
+
+\subsection{The entropy cost of a mean ceiling}\label{sec:mean-cost}
+Write $X_D(p,q)=\cL^D(p,q)$. For a nonempty list $P$ put
+\begin{equation}\label{eq:mean-cost}
+ b_M(P)=\inf_\mu\left\{H(\mu\mid p_M):
+  \EE_\mu X_{R_M}(p,q)\le\ell_P(q-p)
+       \text{ for all }p\prec q\text{ in }R_M\right\}.
+\end{equation}
+The notation $\EE_\mu X_{R_M}$ refers to evaluation of the coordinate
+field under $\mu$. We first work solely with these mean constraints.
+Put
+\begin{equation}\label{eq:b-limit}
+ b(P)=\sup_{M\ge1}M^{-2}b_M(P)=\lim_{M\to\infty}M^{-2}b_M(P).
+\end{equation}
+Indeed a law satisfying the mean ceiling on a large square satisfies
+it on each smaller square inside, since internal restriction only
+decreases values. Each of those restricted fields is a function of
+the large-square field by restriction of path lengths. For fixed $M$
+tile a square of side $n$ with $\lfloor n/M\rfloor^2$ disjoint
+squares of side $M$, discarding the leftover region. Independence
+under the reference law and the chain rule give
+$b_n(P)\ge\lfloor n/M\rfloor^2 b_M(P)$. This proves the limit.
+
+We next show that $b(P)=\kappa(P)$. One direction uses a finite
+grid and log-concavity. The opposite direction uses only averaging,
+and suffices for the divergence result as explained below.
+
+\begin{lemma}\label{lem:mean-cost}
+For every fixed nonempty $P$,
+$\displaystyle\liminf_{M\to\infty} M^{-2}b_M(P)\ge\kappa(P)$.
+\end{lemma}
+\begin{proof}
+We give the details because a bound on means does not itself imply
+that a simultaneous ceiling is likely.
+
+\smallskip\noindent\emph{Integrability.}
+For a fixed pair $p\prec q$ in $R_1$ let
+$X=M^{-1}X_{R_M}(Mp,Mq)$ for $M\ge1$.
+There exist pair-dependent constants $c,C>0$ with
+\begin{equation}\label{eq:local-tails}
+ p_M\{|X|>y\}\le C\exp(-c y^{3/2})\qquad(y\ge C).
+\end{equation}
+The upper tail follows by comparison with the full value. For the
+lower tail split the straight segment into $k=\lceil y^{3/4}\rceil$
+equal pieces. Its horizontal distance from the lateral edges is
+at least $rM$ for some $r>0$. By the transversal bound
+\cite[Proposition 12.3]{DOV}, shear and scaling, the probability
+that any piece's unrestricted geodesic leaves the square is at most
+$Ck\exp(-cMk^2)$. Indeed the transverse scale is $(M/k)^{2/3}$
+up to a fixed factor. By the one-point lower tail the probability
+that any piece has value below $-yM/k$ is at most
+$Ck\exp(-cy^3M^2/k^2)$ for large $y$. Otherwise concatenation
+gives the required lower bound. This proves \eqref{eq:local-tails}.
+In particular each evaluation has all exponential moments at fixed
+$M$. Thus its expectations converge along setwise convergence on an
+entropy sublevel. To see this apply the entropy inequality to
+$\lambda |X|\1_{\{|X|>b\}}$, send $b\to\infty$ and then
+$\lambda\to\infty$.
+
+\smallskip\noindent\emph{A finite family.}
+Use a fixed list of $k$ pairs in $R_1$, let $X$ now be the vector of
+scaled evaluations, $g_i=\ell_P(q_i-p_i)$, and
+$F_M(a)=p_M(X\le a)$ coordinatewise. By Lemma~\ref{association},
+$-\log F_M$ is convex and coordinatewise nonincreasing. Fix $\eta>0$.
+For every admissible $\mu$ with $H(\mu\mid p_M)\le C_1 M^2$ we claim
+\begin{equation}\label{eq:cdf}
+ H(\mu\mid p_M)\ge-\log F_M(g+\eta\mathbf1)
+                   -O_{k,\eta,C_1,\mathrm{pairs}}(\log(2+M)).
+\end{equation}
+Partition $\R^k$ into cubes $\eta(j+[0,1)^k)$, $j\in\mathbb Z^k$.
+On such a cube $F_M(X+\eta\mathbf1)$ is at least the reference
+probability of that cube. With $w_j=\prod_i(1+|j_i|)^{-2}$ this gives
+\[
+ \EE_{p_M}\frac{w_{j(X)}}{F_M(X+\eta\mathbf1)}
+ \le\sum_j w_j<\infty .
+\]
+Apply the entropy inequality to the logarithm of this ratio.
+The error $\EE_\mu[-\log w_{j(X)}]$ is $O(\log(2+M))$ by Jensen
+and $\EE_\mu|X|=O(1+M^2)$ from \eqref{eq:local-tails}.
+Finally Jensen gives
+$\EE_\mu[-\log F_M(X+\eta\mathbf1)]\ge-\log F_M(g+\eta\mathbf1)$.
+This proves \eqref{eq:cdf}.
+
+\smallskip\noindent\emph{From a grid to the box.}
+Take a sequence realizing the lower limit in the lemma with bounded
+normalized entropies, the other case being immediate. Use admissible laws with entropy at most $b_M(P)+1$. Fix $0<r<1/4$ and a desired slack $\delta>0$.
+In scaled coordinates use all ordered pairs on a square grid of mesh
+$h$ inside $(r/2,1-r/2)^2$, and take $\eta<\delta/3$.
+For each fixed grid, \eqref{eq:cdf} gives probability at least
+$\exp(-(C_1+1)M^2)$ for the grid event for all sufficiently large $M$.
+Intersect it with the full parabolic upper envelope with $o(1)$ slack
+on the unit square, using association. Also impose the full lower
+bound \eqref{lowerbound}, with its constant chosen so the exceptional
+probability is $o(\exp(-(C_1+1)M^2))$. The intersection retains at
+least $(1-o(1))F_M(g+\eta\mathbf1)$. The lower bound constant is
+chosen independently of the grid.
+
+For any pair in $(r,1-r)^2$, extend the first point backwards and
+the second forwards to grid points with time gaps in $[h,2h]$ and
+horizontal errors at most $h$. Each connecting increment is at
+least $-C(h+h^{1/4})$ by the full lower bound. Its geodesic stays in
+the unit square for small $h$ and large $M$. Otherwise at a lateral
+exit the two upper bounds give a value at most
+$-c r^2/h+o(1)$. Hence the same connector estimates hold internally.
+Superadditivity and the grid test give the desired ceiling on the
+inner square with slack $\eta+O_P(h)+O(h^{1/4})<\delta$ for small
+fixed $h$. Restricting the internal metric further can only lower it.
+Applying \eqref{eq:cdf}, then taking the lower limit in $M$ and
+sending $\delta\downarrow0$, gives at least
+$(1-2r)^2\kappa(P)$ by the definition \eqref{cell} and rescaling.
+Let $r\downarrow0$.
+\end{proof}
+
+\begin{lemma}[Averaging the slack]\label{lem:slack}
+For every nonempty finite list $P$, $b(P)\le\kappa(P)$.
+Consequently $b(P)=\kappa(P)$ by Lemma~\ref{lem:mean-cost}.
+\end{lemma}
+\begin{proof}
+Suppose $\kappa(P)<\infty$. Work on $R_n$ in the original scale.
+Take $\delta\downarrow0$ and $n\to\infty$ along a sequence such that
+\[
+ E=\{X_{R_n}(p,q)\le\ell_P(q-p)+\delta n
+                      \text{ for all }p\prec q\text{ in }R_n\},
+ \qquad -n^{-2}\log\PP(E)\longrightarrow\kappa(P).
+\]
+Fix $M\ge1$ and write $Y_z$ for the metric internal to $z+R_M$,
+translated back to $R_M$. Put $N=\lfloor n/M\rfloor-1$ and
+$\Lambda=(0,NM)^2$. Let $\mu_n$ be the law of $Y_z$ under conditioning
+on $E$ and an independent uniform choice of $z$ in $\Lambda$.
+For a fixed offset in $[0,M)^2$ the $N^2$ grid squares have independent
+reference fields. Sum the marginal entropies and then average over
+a uniform offset. Convexity gives
+\[
+ N^2 H(\mu_n\mid p_M)\le H(\PP(\cdot\mid E)\mid\PP)=-\log\PP(E).
+\]
+All averages over origins are measurable by the internal mesh
+construction of Lemma~\ref{association} and Fubini.
+
+For each fixed $p\prec q$ in $R_M$ set $d'=q-p$. On $E$,
+\begin{equation}\label{eq:runs}
+ \frac1{|\Lambda|}\int_\Lambda
+ [Y_z(p,q)-\ell_P(d')]\dd z
+ \le \delta n\frac{|\Lambda\setminus(\Lambda+d')|}{|\Lambda|}
+ \le C\delta\,|d'|.
+\end{equation}
+Indeed group translations into runs $z,z+d',z+2d',\ldots$ in
+$\Lambda$ starting in $\Lambda\setminus(\Lambda+d')$.
+Successive pairs have coincident endpoints. Their internal values
+sum to at most the large-box value between the two outer endpoints.
+By positive homogeneity of $\ell_P$ the total error in each run is
+at most $\delta n$, regardless of its length. Integrating over run
+starts gives the first inequality, since translating each run start
+by each of its allowed steps counts almost every point once. The
+last inequality is the boundary estimate for the square $\Lambda$.
+The integrals are legitimate by \eqref{eq:local-tails} and conditioning
+on an event of positive probability.
+
+Take any setwise limit along a subsequence of $\mu_n$. It has
+entropy at most $M^2\kappa(P)$. By \eqref{eq:local-tails} and
+\eqref{eq:runs} its expectations satisfy all the mean ceilings.
+Hence $b_M(P)\le M^2\kappa(P)$ for each $M$, as required.
+\end{proof}
+
+\subsection{Entropy in two systems of squares}\label{sec:two-grids}
+We prove the following inequality directly for mean constraints,
+without using Lemma~\ref{lem:mean-cost},
+\begin{equation}\label{eq:b-separation}
+ \liminf_{|v|\to\infty} b(P\cup Q^{[v]})\ge b(P)+b(Q).
+\end{equation}
+Assume both lists are nonempty. By reflection we may take $v_j\to+\infty$.
+Take a sequence realizing the lower limit, which we may assume
+finite. Choose $n_j\to\infty$ with $n_j/(1+v_j)\to\infty$.
+By \eqref{eq:b-limit}, there are laws $\nu_j$ satisfying the mean
+ceiling for $P\cup Q^{[v_j]}$ on $R_{n_j}$ with
+\[
+ H(\nu_j\mid p_{n_j})\le n_j^2\big(b(P\cup Q^{[v_j]})+1/j\big).
+\]
+Write $n,v,\nu$ for $n_j,v_j,\nu_j$. For any ordinary square of
+side $M$ inside $R_n$, the translated internal field satisfies the
+mean ceiling for $P$. For any $D=z+S_v R_M\subset R_n$, the field
+\[
+ Y_D(p,q)=X_D(z+S_vp,z+S_vq)+2v\Delta x+v^2\Delta t
+\]
+has reference law $p_M$ and satisfies the mean ceiling for $Q$
+under $\nu$. Both assertions follow by restriction and the shear
+identity at the start of the section.
+
+Fix $M\ge1$ and an integer $K\ge1$ independently of $j$.
+Use the $N$ by $N$ grid of squares of side $M$ in the lower left
+corner of $R_n$, where $N=\lfloor n/M\rfloor$.
+In each row, draw disjoint parallelograms of height $M$, horizontal
+width $KM$ and shear $v$, leaving horizontal gaps of width $M$.
+Each parallelogram consists of $K$ adjacent sheared squares.
+In row coordinates take the lower left horizontal coordinates of the
+strips to be $b(K+1)M$ for $0\le b<J$, where
+$J=\lfloor (N-v)/(K+1)\rfloor$. For large $j$ they fit in the row,
+and $J/N\to1/(K+1)$. The gaps ensure that within any ordinary
+square the time projections of its intersections with distinct strips
+are disjoint open intervals. Each interval has length at most
+$(K+1)M/v$. This is the reason for using strips of $K$ squares and
+leaving just one missing square per strip.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=.96cm,y=2.3cm,font=\footnotesize,>=Stealth]
+\fill[aqua] (.3,0)--(2.3,0)--(8.3,1)--(6.3,1)--cycle;
+\fill[rust!14] (3.3,0)--(5.3,0)--(11.3,1)--(9.3,1)--cycle;
+\draw[slate!65] (0,0) rectangle (12,1);
+\foreach \i in {1,...,11}{\draw[slate!50] (\i,0)--(\i,1);}
+\foreach \i in {.3,2.3}{\draw[pine,thick] (\i,0)--++(6,1);}
+\foreach \i in {3.3,5.3}{\draw[rust,thick] (\i,0)--++(6,1);}
+\draw[pine,dashed] (1.3,0)--++(6,1);
+\draw[rust,dashed] (4.3,0)--++(6,1);
+\draw[navy,thick] (5,0) rectangle (6,1);
+\draw[pine,line width=2pt] (5.5,.457)--(5.5,.95);
+\draw[rust,line width=2pt] (5.5,0)--(5.5,.443);
+\draw[navy,<->] (.3,-.1)--node[below] {$KM$}(2.3,-.1);
+\draw[navy,<->] (2.3,-.1)--node[below] {$M$}(3.3,-.1);
+\draw[navy,->] (-.32,0)--node[left] {$t$}(-.32,.95);
+\node[navy,above] at (5.5,1) {one column};
+\node[navy,below] at (9.3,-.04) {space increases to the right};
+\end{tikzpicture}
+\caption{One row with $K=2$, drawn with the vertical axis stretched.
+The colored segments in the outlined column are the time projections
+of its intersections with the two strips. They meet only at a boundary
+time. Dashed lines separate the sheared squares within each strip.}
+\label{fig:entropy}
+\end{figure}
+
+\subsubsection*{The entropy inequality for a fixed placement}
+Under $p_n$ the ordinary squares have independent internal fields.
+Consequently $H(\nu\mid p_n)$ dominates the sum of the entropies of
+the row marginals relative to their product references.
+In a row reveal the ordinary squares from left to right. Let $q_i$
+denote the conditional law under the row marginal of the field in
+column $i$, given all preceding columns in that row, translated to
+$R_M$. By the chain rule the entropy of the row is
+$\sum_i\EE_\nu H(q_i\mid p_M)$. Let $J_{ib}$ be the time interval
+in column $i$ used by strip $b$, in row coordinates. Omit empty
+intervals. Split each term by \eqref{eq:budget} using these intervals.
+
+For one fixed strip $b$, consider the vector of fields in the
+rectangles of full column width and time span $J_{ib}$. Its relative
+entropy is bounded above by
+\[
+ \sum_i\EE_\nu H((q_i)_{J_{ib}}\mid p_{M,J_{ib}}).
+\]
+Indeed the vector's chain rule conditions only on preceding
+\emph{restricted} columns. Conditioning on the full preceding
+columns increases the mean conditional entropy by convexity.
+
+The internal fields of the $K$ sheared squares in the strip are
+measurable functions of this vector. Here is a justification at the
+vertical seams. Every open axis-parallel rectangle compactly contained
+in the strip can be split at the column boundaries. Each piece lies
+inside a selected rectangle. The join property makes the field of
+the original rectangle measurable from these pieces. Inside any one
+sheared square, use a countable cover by such rectangles with rational
+endpoints and closures inside that square. An internal value is the
+supremum of sums of rectangular internal values along finite chains
+in the cover. Concatenation gives one inequality. For the other,
+split any admissible path into finitely many pieces lying in members
+of the cover by compactness, and use additivity of length.
+Intermediate junctions may be approximated by rational points in
+the open overlaps by \cite[Lemma 7.5]{GGH}. This proves measurability
+at a countable dense set of pairs and hence for the continuous field.
+All reference almost-sure identifications hold under $\nu\ll p_n$.
+
+The $K$ corrected fields have independent reference laws $p_M$ by
+a common inverse shear. Data processing and the entropy inequality
+for a product reference therefore bound the sum of their marginal
+entropies by the preceding display. Summing over strips and rows,
+we obtain
+\begin{equation}\label{eq:both}
+ H(\nu\mid p_n)\ \ge\
+ \sum_{\text{ordinary squares }i}\EE_\nu H(q_i\mid q_i^\circ)
+ +\sum_{\text{sheared squares }D}H(\nu_D\mid p_M),
+\end{equation}
+where the row index is implicit and $\nu_D$ denotes the corrected
+marginal in the sheared square. The first sum is the entropy left
+over after the short intervals have been charged to the second sum.
+
+\subsubsection*{Passing to the limit}
+Let $\mu_j$ be the average ordinary marginal and $\rho_j$ the
+average of $q_i^\circ$ over the same squares and conditioning
+histories. The mean constraint for $Q$ gives
+$H(\nu_D\mid p_M)\ge b_M(Q)$ for each of the $NJK$ sheared squares.
+Joint convexity applied to the first sum in \eqref{eq:both} gives
+\begin{equation}\label{eq:averaged-budget}
+ \frac{H(\nu\mid p_n)}{n^2}\ge
+ \frac{N^2}{n^2}H(\mu_j\mid\rho_j)+\frac{NJK}{n^2}b_M(Q).
+\end{equation}
+By the row chain rule, the average of $H(q_i\mid p_M)$ is at most
+$H(\nu\mid p_n)/N^2=O_M(1)$. This also bounds $H(\mu_j\mid p_M)$
+and the average $H(q_i^\circ\mid p_M)$ by \eqref{eq:budget}.
+Subdivide the reference gaps to mesh at most $(K+1)M/v$.
+Lemma~\ref{lem:time-product} gives $\rho_j\to p_M$ setwise.
+Only the products of the conditional marginals are asserted to
+approach the reference.
+
+Extract a setwise limit $\mu$ of $\mu_j$ along a subsequence.
+Each $\mu_j$ satisfies the mean ceiling for $P$ and expectations
+pass to the limit by \eqref{eq:local-tails}. Thus
+$H(\mu\mid p_M)\ge b_M(P)$. Relative entropy is jointly lower
+semicontinuous for setwise convergence by its variational formula
+over bounded measurable functions. Taking the lower limit in
+\eqref{eq:averaged-budget} gives
+\[
+ \liminf_{j\to\infty}b(P\cup Q^{[v_j]})
+ \ge \frac{b_M(P)}{M^2}+\frac{K}{K+1}\frac{b_M(Q)}{M^2}.
+\]
+Send $K\to\infty$ and then $M\to\infty$. This proves
+\eqref{eq:b-separation} by \eqref{eq:b-limit}.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:separation}]
+Use $b=\kappa$ in \eqref{eq:b-separation}. Subadditivity and shear
+invariance give the opposite inequality for every $v$. Empty lists
+are immediate. A common shear and dilation turn \eqref{eq:two}
+into two unit caps at separation $2z$. The singleton formula gives
+the assertion about $F$.
+\end{proof}
+\FloatBarrier
+
+\subsection{Consequences for scalar potentials and the effective domain}
+\begin{cor}\label{cor:divergent}
+For every positive integer $k$,
+\begin{equation}\label{eq:k-caps}
+ \sup_{u_1,\ldots,u_k\in\R}
+ \kappa\big((-2u_i,u_i^2-1)_{i=1}^k\big)=k c_* .
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:infinite-ratio}
+ \boxed{\displaystyle \beta=R_{\rm loc}=R_{\rm sheet}=R_{\rm met}
+      =\lim_{L\to\infty}\frac{U_L}{c_*L}=+\infty.}
+\end{equation}
+For every nonzero $V\ge0$ in $C_c^\infty(\R^2)$ one has
+$\cI(e_V)=+\infty$ although $\cP(e_V)=c_*\int V^{5/2}<\infty$.
+\end{cor}
+\begin{proof}
+The upper bound in \eqref{eq:k-caps} is \eqref{sandwich}.
+Starting with one cap, keep the previous list fixed and send the
+next center to infinity. Theorem~\ref{thm:separation} adds $c_*$
+in the limit. Induction gives the supremum. This is an iterated
+choice of separations, requiring no uniformity in the number of caps.
+Each list has maximum depth one. Apply \eqref{eq:beta} and then
+Proposition~\ref{prop:domain}, using $G_{e_V}(z,v)=V(z)$.
+\end{proof}
+
+\begin{remark}[A shorter route to divergence]\label{rem:short}
+Even without the log-concavity argument in Lemma~\ref{lem:mean-cost},
+the unboundedness of the unnormalized unit-depth costs follows
+from \eqref{eq:b-separation} and $b\le\kappa$. Indeed
+$b(\{(0,-1)\})>0$. On the vertical pair with spatial coordinate
+$M/2$ and times $M/4,3M/4$ the reference mean divided by $M$
+tends to zero. This follows from geodesic confinement with probability
+tending to one, the one-point law and \eqref{eq:local-tails}.
+For fixed sufficiently large $M$ the required mean divided by $M$
+is at most $-1/2$. A sequence of entropies tending to zero would
+give total variation convergence to the reference and convergence
+of this mean by \eqref{eq:local-tails}, a contradiction. Now induct
+using \eqref{eq:b-separation} with this singleton as the second list.
+This proves unboundedness without using the metric LDP or the value
+of the singleton constant.
+\end{remark}
+
+In particular, finite constraints on one Airy sheet can have
+arbitrarily large ratios of joint to scalar cost. Even two planes
+give a strict discrepancy for all sufficiently large normalized
+separations by Theorem~\ref{thm:separation}. This conclusion is
+consistent with Theorem~\ref{common}. Requiring a metric ceiling
+from a common source tests only some of the increments of $e_V$.
+Prescribing the whole metric tests every direction at every point.
+
+\begin{prop}[Direct probability consequence]\label{prop:direct}
+For $V$ as in Corollary~\ref{cor:divergent},
+\[
+ \sup_{K\subset\cD\ {\rm compact}}\liminf_{n\to\infty}
+ -n^{-2}\log\PP\{L_n|_K\le e_V|_K\}=+\infty .
+\]
+\end{prop}
+\begin{proof}
+We can see this without the identification of the metric rate.
+Choose a square $D$ where $V\ge a>0$ and a smaller square $D_0$
+with closure in $D$. For any finite list $P$ of caps of depth
+$a$, divide $D_0$ into equal squares of side $r$ so small that
+$e_V(p,q)\le\ell_P(q-p)$ for pairs in each closed cell.
+Indeed paths staying in $D$ pay at least $(\Delta x)^2/\Delta t
++a\Delta t$, which dominates every negative plane increment.
+Paths leaving $D$ pay at least $\operatorname{dist}(D_0,\partial D)^2/r$
+in kinetic energy since time stays between the endpoint times.
+Each plane increment is bounded in absolute value by $C_P r$.
+The subdivision may depend on the list.
+
+Let $K_\delta$ consist of all these same-cell pairs of duration at
+least $\delta$. This is compact. Intersect its ceiling event with the
+ordinary upper envelope $L_n\le d+\delta$ on $\overline D_0$, which
+costs a factor $1-o(1)$ by association. For the shorter pairs,
+$d\le\ell_P+a\delta$. Thus each cell satisfies its internal box
+constraint with slack $(1+a)\delta$. Independence and \eqref{cell}
+give, upon taking the lower limit in $n$ and then $\delta\downarrow0$,
+a cost at least $|D_0|\kappa(P)$. The area is independent of $P$.
+Use \eqref{eq:k-caps} and dilation, or Remark~\ref{rem:short}.
+\end{proof}
+
+\begin{cor}[Decay at large velocities]\label{cor:vanish}
+If $\cI(e)<\infty$, then $G_e(z,v)\to0$ as $|v|\to\infty$
+for almost every $z$. In fact
+\[
+ \lim_{R\to\infty}
+ \left\|\sup_{|v|\ge R}G_e(\cdot,v)\right\|_{L^{5/2}(\R^2)}=0 .
+\]
+\end{cor}
+\begin{proof}
+Fix $G\in\cF$ with $\cK(G)<\infty$. Lemma~\ref{lem:profiles}
+bounds $G$ by a finite constant $M$. If $G(v_i)\ge a>0$
+along a sequence tending to either infinity, take a supporting
+line of $v^2+G(v)$ at each $v_i$. It gives a cap under $G$ of
+height between $a$ and $M$ and center within $\sqrt M$ of $v_i$.
+Reduce all heights to $a$ without changing the centers.
+By Theorem~\ref{thm:separation}, a subsequence can be chosen so
+that each new cap increases the cost of the retained list by at
+least $c_*a^{5/2}/2$. This contradicts \eqref{eq:ext}.
+Apply this pointwise by Theorem~\ref{thm:domain} and use dominated
+convergence with the integrable majorant $(\sup_vG_e)^{5/2}$.
+\end{proof}
+
+\subsection{Open questions}
+What is the joint cost at a fixed finite separation?
+Theorem~\ref{thm:separation} determines the limit at infinity but
+gives no convergence rate. Does $F(z)>1$ hold for every $z>0$?
+Does the integral expression in \eqref{eq:models} give the cost,
+or even a lower bound up to a universal factor? A positive answer
+to the latter would make the square-integrability test following
+\eqref{eq:estimates} necessary as well as sufficient under
+\eqref{eq:dyadic}.
 
 Is there a weak LDP with the upper bound restricted to compact sets
 and a lower bound for all open sets? The obstruction in
@@ -2331,5 +2918,13 @@ D.~Dauvergne, J.~Ortmann and B.~Vir\'ag,
 \bibitem[GGH]{GGH}
 S.~Ganguly, V.~Ginsburg and Z.~Himwich,
 \emph{Temperature chaos in directed polymers}, \arx{2607.18194v1}.
+\bibitem[HP]{HP}
+Z.~Himwich and S.~Parekh,
+\emph{The directed landscape is a black noise}, \arx{2404.16801v3}.
+\bibitem[QR]{QR}
+J.~Quastel and C.~A.~Rodriguez,
+\emph{Hydrodynamic large deviations for the Airy lines and the
+zero dispersion limit of the Kadomtsev--Petviashvili equation},
+\arx{2612.23660v1}.
 \end{thebibliography}
 \end{document}
