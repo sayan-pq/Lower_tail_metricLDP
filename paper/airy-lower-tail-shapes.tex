@@ -1,0 +1,137 @@
+\documentclass[11pt,border=9pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{navy}{rgb}{0.06,0.19,0.32}
+\definecolor{pine}{rgb}{0,0.34,0.33}
+\definecolor{rust}{HTML}{A3401A}
+\definecolor{aqua}{HTML}{D4EFEB}
+\definecolor{slate}{HTML}{567080}
+\begin{document}
+% Four exact lower-tail profiles. The plotting parameter u is the
+% accumulated amplitude. Separate formulas resolve the pin at u=1.
+\begin{tikzpicture}[font=\footnotesize,text=navy,line join=round,line cap=round,
+  every node/.style={inner sep=1pt},>={Stealth[length=3.4pt,width=3pt]},
+  airaxis/.style={draw=slate!83,line width=.42pt},
+  airref/.style={draw=black!44,line width=.9pt},
+  airgrid/.style={draw=slate!44,line width=.34pt,dash pattern=on 1pt off 1.7pt},
+  aircont/.style={draw=pine,line width=1.08pt,dash pattern=on 2.55pt off 1.8pt},
+  airdata/.style={draw=rust,line width=1.43pt},
+  airsmall/.style={font=\scriptsize,text=slate},
+  airlabel/.style={font=\small\bfseries},
+  declare function={
+    aw(\u)=\u*(2-(2-\ab)*\u);
+    atime(\u)=\u*\u*(3-(2-\ab)*\u)/(1+\ab);
+    arad(\u)=aw(\u)*sqrt(aw(\u)/(1+\ab));
+    axwing(\u)=((1-\u)*(1-\u+\ab)+\ab*\ab*\u)/sqrt((1+\ab)*aw(\u));
+    aloss(\u)=\u*(1+\ab-\u*\u)/((1+\ab)*(2-(2-\ab)*\u));
+    axpin(\u)=(1-\u)*sqrt((1-\u)/(2*\u));
+    alpin(\u)=\u*(1+\u)/2;
+  }]
+\foreach \xx/\titletext in {0/{Parabolic Airy$_2$},5.23/{Stationary Airy$_2$},10.46/{Optimal paths}}{
+  \node[airlabel] at (\xx,1.28) {\titletext};}
+% A common key distinguishes the data from the optimal continuation.
+\draw[airref] (-2.28,.78)--(-1.7,.78);
+\node[right] at (-1.61,.78) {Typical height};
+\draw[airdata] (1.20,.78)--(1.78,.78);
+\fill[rust] (1.49,.78) circle (1.85pt);
+\node[right] at (1.87,.78) {Ceiling on $K$};
+\draw[aircont] (4.69,.78)--(5.27,.78);
+\node[right] at (5.36,.78) {Continuation};
+\filldraw[fill=aqua,draw=pine,line width=.54pt] (8.22,.69) rectangle (8.74,.87);
+\node[right] at (8.86,.78) {Region with $V>0$};
+\foreach \row/\ab/\ac/\nameA/\dataA/\rateA in {
+  0/0/.333333/{(a) \ Off-center pin}/{K=\{\tfrac13\},\quad Z_n(\tfrac13)\le-\tfrac{10}{9}}/{1/12},
+  1/.5/0/{(b) \ Upward curvature}/{K=[-1/\sqrt{12},1/\sqrt{12}],\quad Z_n(y)\le-1+3y^2}/{1/8},
+  2/1/0/{(c) \ Flat ceiling}/{K=[-1/\sqrt{2},1/\sqrt{2}],\quad Z_n(y)\le-1}/{1/6},
+  3/1.5/0/{(d) \ Downward curvature}/{K=[-\sqrt{27/20},\sqrt{27/20}],\quad Z_n(y)\le-1-\tfrac59y^2}/{5/24}}{
+\begin{scope}[shift={(0,{-4.15*\row})}]
+  \draw[slate!42,line width=.38pt] (-2.52,.37)--(13.03,.37);
+  \node[anchor=west,font=\footnotesize\bfseries] at (-2.49,0) {\nameA};
+  \node at (5.51,0) {$\dataA$};
+  \node[anchor=east,text=pine] at (12.96,0) {Cost $\rateA$};
+  \pgfmathsetmacro{\aR}{arad(1)}
+  \ifnum\row=0
+    \def\awing{axpin}\def\adep{alpin}
+  \else
+    \def\awing{axwing}\def\adep{aloss}
+  \fi
+  % Left and middle panels use precisely the same horizontal scale.
+  \foreach \col/\xoffset/\stretch/\baseY/\para in {0/0/.99/-2.66667/1,1/5.23/2.24/-1.17857/0}{
+    \begin{scope}[shift={(\xoffset,-.48)},x=1.47cm,y=\stretch cm]
+    \ifnum\row=0
+      \fill[slate!16] ({\ac-.033},.04)--({\ac+.033},.04)--({\ac+.033},\baseY)--({\ac-.033},\baseY)--cycle;
+    \else
+      \fill[slate!11] (-\aR,.02) rectangle (\aR,\baseY);
+    \fi
+    \draw[airgrid] (-1.5,-1)--(1.5,-1);
+    \draw[airgrid] (0,0)--(0,\baseY);
+    \foreach \yy in {0,-1}{\node[airsmall,left] at (-1.507,\yy) {$\yy$};}
+    \ifnum\col=0
+      \draw[airref] plot[domain=-1.5:1.5,samples=56] (\x,{-\x*\x});
+    \else
+      \draw[airref] (-1.5,0)--(1.5,0);
+    \fi
+    \begin{scope}
+      \clip (-1.5,.055) rectangle (1.5,\baseY);
+      \foreach \signA in {-1,1}{
+        \draw[aircont] plot[variable=\uu,domain=1:.09,samples=98]
+          ({\ac+\signA*\awing(\uu)},{-\adep(\uu)-\para*(\ac+\signA*\awing(\uu))^2});}
+      \ifnum\row=0
+        \filldraw[fill=rust,draw=white,line width=.58pt] (\ac,{-1-\para*\ac*\ac}) circle (2.5pt);
+      \else
+        \draw[airdata] plot[domain=-\aR:\aR,samples=49]
+          (\x,{-1+(1/(\ab*\ab)-\para)*\x*\x});
+        \foreach \signA in {-1,1}{
+          \fill[rust] ({\signA*\aR},{-1+(1/(\ab*\ab)-\para)*\aR*\aR}) circle (1.35pt);}
+      \fi
+    \end{scope}
+    \draw[airaxis,->] (-1.52,\baseY)--(1.57,\baseY) node[right,airsmall] {$y$};
+    \foreach \xx in {-1,0,1}{
+      \draw[airaxis] (\xx,\baseY)--++(0,-1.8pt) node[below=1pt,airsmall] {$\xx$};}
+    \ifnum\row=0
+      \fill[rust] (\ac,\baseY) circle (1.85pt);
+    \else
+      \draw[rust,line width=.75pt] (-\aR,\baseY)--(\aR,\baseY);
+      \foreach \signA in {-1,1}{
+        \draw[rust,line width=.75pt] ({\signA*\aR},\baseY) ++({-\signA*2.2pt},3pt)
+        -- ++({\signA*2.2pt},0)--++(0,-6pt)--++({-\signA*2.2pt},0);}
+    \fi
+    \end{scope}}
+  % Time runs upwards. Paths in the fan end on the active data.
+  \begin{scope}[shift={(10.46,-3.12)},x=1.47cm,y=2.64cm]
+    \draw[airaxis,->] (-1.52,0)--(1.57,0) node[right,airsmall] {$x$};
+    \draw[airaxis,->] (-1.5,0)--(-1.5,1.061);
+    \node[left,airsmall] at (-1.53,.5) {$t$};
+    \draw[airaxis] (-1.5,1)--(1.5,1);
+    \foreach \tt in {0,1}{\node[left,airsmall] at (-1.51,\tt) {$\tt$};}
+    \foreach \xx in {-1,0,1}{
+      \draw[airaxis] (\xx,0)--++(0,-1.8pt) node[below=1pt,airsmall] {$\xx$};}
+    \begin{scope}
+      \clip (-1.5,0) rectangle (1.5,1);
+      \fill[aqua!88] plot[variable=\uu,domain=0:1,samples=63]
+        ({\ac*atime(\uu)+arad(\uu)},{atime(\uu)}) --
+        plot[variable=\uu,domain=1:0,samples=63]
+        ({\ac*atime(\uu)-arad(\uu)},{atime(\uu)})--cycle;
+      \foreach \signA in {-1,1}{
+        \foreach \hh in {.09,.125,.17,.23,.31,.41,.53,.66,.79,.905}{
+          \draw[slate!78,line width=.42pt,dash pattern=on 1.4pt off 1.25pt]
+            ({\ac*atime(\hh)+\signA*arad(\hh)},{atime(\hh)})--({\ac+\signA*\awing(\hh)},1);}
+        \draw[pine,line width=.85pt] plot[variable=\uu,domain=0:1,samples=63]
+          ({\ac*atime(\uu)+\signA*arad(\uu)},{atime(\uu)});}
+      \foreach \v in {-.8,-.6,-.4,-.2,0,.2,.4,.6,.8}{
+        \draw[pine!69,line width=.41pt] plot[variable=\uu,domain=0:1,samples=50]
+          ({\ac*atime(\uu)+\v*arad(\uu)},{atime(\uu)});}
+    \end{scope}
+    \fill[navy] (0,0) circle (1.9pt);
+    \ifnum\row=0
+      \fill[rust] (\ac,1) circle (2.1pt);
+    \else
+      \draw[airdata] (-\aR,1)--(\aR,1);
+      \foreach \signA in {-1,1}{\fill[rust] ({\signA*\aR},1) circle (1.4pt);}
+    \fi
+  \end{scope}
+\end{scope}}
+\end{tikzpicture}
+\end{document}

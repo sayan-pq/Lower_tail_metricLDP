@@ -60,8 +60,9 @@ optimizer and derive a conditional plateau at the middle time.
 On a fixed-time slice we derive a full functional LDP for the
 parabolic Airy$_2$ process using Brownian Gibbs resampling.
 We identify its rate with the minimum of the Quastel--Rodriguez
-density and current action under a ceiling. A dual formula on
-paths recovers the upper edge of the minimizing density.
+density and current action under a ceiling. A path duality gives
+the optimal edge. We derive conditional profiles for a pin
+and for quadratic ceilings.
 For general sources we recover the joint cost of several directions
 from a single Airy sheet. We characterize the metrics of finite
 rate by their short straight increments and give a second criterion
@@ -290,7 +291,9 @@ Quastel and Rodriguez \cite{QR}. Theorem~\ref{thm:airycontract}
 derives the functional LDP of the top curve from the metric
 bounds and the Gibbs property. Theorem~\ref{thm:QRwall}
 identifies the resulting rate with the value of the constrained
-occupation problem. Its proof also derives the top-curve LDP
+occupation problem. Figure~\ref{fig:airycases} illustrates
+the conditional shapes in Corollary~\ref{cor:airyshapes}.
+The proof of Theorem~\ref{thm:QRwall} also derives the top-curve LDP
 directly from the trajectory result and bridge estimates, using
 the compactness and correlation lemmas of Section~\ref{sec:inputs}
 but neither metric rate theorem. The all-line occupation LDP of
@@ -1955,7 +1958,8 @@ $-g(y)$ under $V_*$, as claimed.
 \end{proof}
 
 This identifies the lowest minimizing ceiling. Equality of costs alone does not identify a conditional
-limit for the entire terminal field. The next argument uses
+limit for the entire terminal field. Corollary~\ref{cor:airyshapes}
+addresses this issue using the Airy lines. The next argument uses
 additivity along paths calibrated by the pin to give both bounds
 on certain increments.
 
@@ -3331,7 +3335,7 @@ thresholds proves \eqref{eq:QRnatural}.
 
 \subsection{Explicit solutions of the contracted problem}
 \label{sec:airyexplicit}
-We give two exact evaluations. They distinguish a single observation
+We begin with two exact evaluations. They distinguish a single observation
 from a constant ceiling in parabolic coordinates. The stationary
 constant ceiling of Proposition~\ref{long} is a different problem.
 
@@ -3483,6 +3487,462 @@ $1-o(1)$ times the compact probability, while inclusion bounds
 it above by the compact probability. This proves the last assertion.
 \end{proof}
 
+\subsection{Optimal shapes under lower-tail conditioning}\label{sec:airyshapes}
+Figure~\ref{fig:airycases} pairs each terminal profile with its
+minimizing paths, following the presentation of the upper-tail
+examples in Das and Tsai \cite[Figures 1--6]{DT}. Here a positive
+penalty fills a region of spacetime. The paths inside this region
+end on the prescribed part of the curve. A path to a point
+farther out leaves the boundary along its tangent.
+
+Take $T=1$ and write $Y_n(y)=Z_n(y)+y^2$ for the stationary
+process. All four examples have depth one at the center of the
+constraint in stationary coordinates. Read the rows from top to
+bottom. A point constraint produces a cusp. Widening the
+observation interval and imposing the quadratic ceilings below
+rounds the cusp, levels the center and finally produces a
+downward-curving central arc. In stationary coordinates all four
+profiles have a single minimum.
+
+\begin{prop}[A family of quadratic ceilings]\label{prop:airyfamily}
+Let $b\ge0$ and put
+\[
+ R_b=\frac{b^{3/2}}{\sqrt{1+b}},\qquad K_b=[-R_b,R_b].
+\]
+For $b>0$ impose the event
+\begin{equation}\label{eq:familyevent}
+ \mathcal W_{n,b}=\{Y_n(y)\le -1+y^2/b^2,\quad y\in K_b\}.
+\end{equation}
+For $b=0$ impose just $Y_n(0)\le-1$. The cost is $(1+b)/12$.
+Write $H_b$ for the optimal parabolic edge of
+\eqref{eq:QRnatural}. On $K_b$ it is the imposed ceiling,
+\[
+ H_b(y)=-1+(b^{-2}-1)y^2\quad(b>0),\qquad H_0(0)=-1 .
+\]
+To find the rest of the curve set, for $0<u<1$,
+\begin{equation}\label{eq:airyu}
+ \begin{aligned}
+ w&=u(2-(2-b)u),&
+ t&=\frac{u^2(3-(2-b)u)}{1+b},\\
+ r(t)&=\frac{w^{3/2}}{\sqrt{1+b}},&
+ v(t)&=\frac{\sqrt{1+b}\,(1-(2-b)u)}{\sqrt w}.
+ \end{aligned}
+\end{equation}
+For $|y|>R_b$ there is a unique $u$ such that
+\begin{equation}\label{eq:airywing}
+ \boxed{\quad |y|=r(t)+(1-t)v(t),\qquad
+             H_b(y)=-u-|y|v(t).\quad}
+\end{equation}
+Write $S_b(y)=H_b(y)+y^2$ for the stationary edge. Moving
+the stationary constraint to center $c$ translates this edge
+to $S_b(y-c)$, giving the parabolic profile $S_b(y-c)-y^2$.
+\end{prop}
+
+\begin{figure}[p]
+\centering
+\resizebox{.997\linewidth}{!}{%
+% Four exact lower-tail profiles. The plotting parameter u is the
+% accumulated amplitude. Separate formulas resolve the pin at u=1.
+\begin{tikzpicture}[font=\footnotesize,text=navy,line join=round,line cap=round,
+  every node/.style={inner sep=1pt},>={Stealth[length=3.4pt,width=3pt]},
+  airaxis/.style={draw=slate!83,line width=.42pt},
+  airref/.style={draw=black!44,line width=.9pt},
+  airgrid/.style={draw=slate!44,line width=.34pt,dash pattern=on 1pt off 1.7pt},
+  aircont/.style={draw=pine,line width=1.08pt,dash pattern=on 2.55pt off 1.8pt},
+  airdata/.style={draw=rust,line width=1.43pt},
+  airsmall/.style={font=\scriptsize,text=slate},
+  airlabel/.style={font=\small\bfseries},
+  declare function={
+    aw(\u)=\u*(2-(2-\ab)*\u);
+    atime(\u)=\u*\u*(3-(2-\ab)*\u)/(1+\ab);
+    arad(\u)=aw(\u)*sqrt(aw(\u)/(1+\ab));
+    axwing(\u)=((1-\u)*(1-\u+\ab)+\ab*\ab*\u)/sqrt((1+\ab)*aw(\u));
+    aloss(\u)=\u*(1+\ab-\u*\u)/((1+\ab)*(2-(2-\ab)*\u));
+    axpin(\u)=(1-\u)*sqrt((1-\u)/(2*\u));
+    alpin(\u)=\u*(1+\u)/2;
+  }]
+\foreach \xx/\titletext in {0/{Parabolic Airy$_2$},5.23/{Stationary Airy$_2$},10.46/{Optimal paths}}{
+  \node[airlabel] at (\xx,1.28) {\titletext};}
+% A common key distinguishes the data from the optimal continuation.
+\draw[airref] (-2.28,.78)--(-1.7,.78);
+\node[right] at (-1.61,.78) {Typical height};
+\draw[airdata] (1.20,.78)--(1.78,.78);
+\fill[rust] (1.49,.78) circle (1.85pt);
+\node[right] at (1.87,.78) {Ceiling on $K$};
+\draw[aircont] (4.69,.78)--(5.27,.78);
+\node[right] at (5.36,.78) {Continuation};
+\filldraw[fill=aqua,draw=pine,line width=.54pt] (8.22,.69) rectangle (8.74,.87);
+\node[right] at (8.86,.78) {Region with $V>0$};
+\foreach \row/\ab/\ac/\nameA/\dataA/\rateA in {
+  0/0/.333333/{(a) \ Off-center pin}/{K=\{\tfrac13\},\quad Z_n(\tfrac13)\le-\tfrac{10}{9}}/{1/12},
+  1/.5/0/{(b) \ Upward curvature}/{K=[-1/\sqrt{12},1/\sqrt{12}],\quad Z_n(y)\le-1+3y^2}/{1/8},
+  2/1/0/{(c) \ Flat ceiling}/{K=[-1/\sqrt{2},1/\sqrt{2}],\quad Z_n(y)\le-1}/{1/6},
+  3/1.5/0/{(d) \ Downward curvature}/{K=[-\sqrt{27/20},\sqrt{27/20}],\quad Z_n(y)\le-1-\tfrac59y^2}/{5/24}}{
+\begin{scope}[shift={(0,{-4.15*\row})}]
+  \draw[slate!42,line width=.38pt] (-2.52,.37)--(13.03,.37);
+  \node[anchor=west,font=\footnotesize\bfseries] at (-2.49,0) {\nameA};
+  \node at (5.51,0) {$\dataA$};
+  \node[anchor=east,text=pine] at (12.96,0) {Cost $\rateA$};
+  \pgfmathsetmacro{\aR}{arad(1)}
+  \ifnum\row=0
+    \def\awing{axpin}\def\adep{alpin}
+  \else
+    \def\awing{axwing}\def\adep{aloss}
+  \fi
+  % Left and middle panels use precisely the same horizontal scale.
+  \foreach \col/\xoffset/\stretch/\baseY/\para in {0/0/.99/-2.66667/1,1/5.23/2.24/-1.17857/0}{
+    \begin{scope}[shift={(\xoffset,-.48)},x=1.47cm,y=\stretch cm]
+    \ifnum\row=0
+      \fill[slate!16] ({\ac-.033},.04)--({\ac+.033},.04)--({\ac+.033},\baseY)--({\ac-.033},\baseY)--cycle;
+    \else
+      \fill[slate!11] (-\aR,.02) rectangle (\aR,\baseY);
+    \fi
+    \draw[airgrid] (-1.5,-1)--(1.5,-1);
+    \draw[airgrid] (0,0)--(0,\baseY);
+    \foreach \yy in {0,-1}{\node[airsmall,left] at (-1.507,\yy) {$\yy$};}
+    \ifnum\col=0
+      \draw[airref] plot[domain=-1.5:1.5,samples=56] (\x,{-\x*\x});
+    \else
+      \draw[airref] (-1.5,0)--(1.5,0);
+    \fi
+    \begin{scope}
+      \clip (-1.5,.055) rectangle (1.5,\baseY);
+      \foreach \signA in {-1,1}{
+        \draw[aircont] plot[variable=\uu,domain=1:.09,samples=98]
+          ({\ac+\signA*\awing(\uu)},{-\adep(\uu)-\para*(\ac+\signA*\awing(\uu))^2});}
+      \ifnum\row=0
+        \filldraw[fill=rust,draw=white,line width=.58pt] (\ac,{-1-\para*\ac*\ac}) circle (2.5pt);
+      \else
+        \draw[airdata] plot[domain=-\aR:\aR,samples=49]
+          (\x,{-1+(1/(\ab*\ab)-\para)*\x*\x});
+        \foreach \signA in {-1,1}{
+          \fill[rust] ({\signA*\aR},{-1+(1/(\ab*\ab)-\para)*\aR*\aR}) circle (1.35pt);}
+      \fi
+    \end{scope}
+    \draw[airaxis,->] (-1.52,\baseY)--(1.57,\baseY) node[right,airsmall] {$y$};
+    \foreach \xx in {-1,0,1}{
+      \draw[airaxis] (\xx,\baseY)--++(0,-1.8pt) node[below=1pt,airsmall] {$\xx$};}
+    \ifnum\row=0
+      \fill[rust] (\ac,\baseY) circle (1.85pt);
+    \else
+      \draw[rust,line width=.75pt] (-\aR,\baseY)--(\aR,\baseY);
+      \foreach \signA in {-1,1}{
+        \draw[rust,line width=.75pt] ({\signA*\aR},\baseY) ++({-\signA*2.2pt},3pt)
+        -- ++({\signA*2.2pt},0)--++(0,-6pt)--++({-\signA*2.2pt},0);}
+    \fi
+    \end{scope}}
+  % Time runs upwards. Paths in the fan end on the active data.
+  \begin{scope}[shift={(10.46,-3.12)},x=1.47cm,y=2.64cm]
+    \draw[airaxis,->] (-1.52,0)--(1.57,0) node[right,airsmall] {$x$};
+    \draw[airaxis,->] (-1.5,0)--(-1.5,1.061);
+    \node[left,airsmall] at (-1.53,.5) {$t$};
+    \draw[airaxis] (-1.5,1)--(1.5,1);
+    \foreach \tt in {0,1}{\node[left,airsmall] at (-1.51,\tt) {$\tt$};}
+    \foreach \xx in {-1,0,1}{
+      \draw[airaxis] (\xx,0)--++(0,-1.8pt) node[below=1pt,airsmall] {$\xx$};}
+    \begin{scope}
+      \clip (-1.5,0) rectangle (1.5,1);
+      \fill[aqua!88] plot[variable=\uu,domain=0:1,samples=63]
+        ({\ac*atime(\uu)+arad(\uu)},{atime(\uu)}) --
+        plot[variable=\uu,domain=1:0,samples=63]
+        ({\ac*atime(\uu)-arad(\uu)},{atime(\uu)})--cycle;
+      \foreach \signA in {-1,1}{
+        \foreach \hh in {.09,.125,.17,.23,.31,.41,.53,.66,.79,.905}{
+          \draw[slate!78,line width=.42pt,dash pattern=on 1.4pt off 1.25pt]
+            ({\ac*atime(\hh)+\signA*arad(\hh)},{atime(\hh)})--({\ac+\signA*\awing(\hh)},1);}
+        \draw[pine,line width=.85pt] plot[variable=\uu,domain=0:1,samples=63]
+          ({\ac*atime(\uu)+\signA*arad(\uu)},{atime(\uu)});}
+      \foreach \v in {-.8,-.6,-.4,-.2,0,.2,.4,.6,.8}{
+        \draw[pine!69,line width=.41pt] plot[variable=\uu,domain=0:1,samples=50]
+          ({\ac*atime(\uu)+\v*arad(\uu)},{atime(\uu)});}
+    \end{scope}
+    \fill[navy] (0,0) circle (1.9pt);
+    \ifnum\row=0
+      \fill[rust] (\ac,1) circle (2.1pt);
+    \else
+      \draw[airdata] (-\aR,1)--(\aR,1);
+      \foreach \signA in {-1,1}{\fill[rust] ({\signA*\aR},1) circle (1.4pt);}
+    \fi
+  \end{scope}
+\end{scope}}
+\end{tikzpicture}%
+}
+\caption{Four lower-tail profiles at time one. Each row gives the
+constraint on $K$ and its cost at speed $n^2$. The shading and
+brackets mark $K$. The solid rust part (a dot in the first row)
+and the dashed green continuation form the optimal edge.
+Adding $y^2$ to the left column gives the middle column.
+On the right, time runs upward. The solid paths are
+$x=ct+\lambda r(t)$, $|\lambda|\le1$. The dashed segments
+show how paths to other endpoints leave the boundary on tangents.
+The rows use $b=0,1/2,1,3/2$, respectively, with $c=1/3$
+in the first row and $c=0$ otherwise.}
+\label{fig:airycases}
+\end{figure}
+
+
+\begin{proof}
+\emph{The penalty and the paths on the constrained interval.}
+We parametrize time by the accumulated penalty on the central
+path. In \eqref{eq:airyu}, $t$ increases from zero to one and
+$\dd t/\dd u=3w/(1+b)$. Set
+\[
+ A(t)=\frac{\dd u}{\dd t}=\frac{1+b}{3w},\qquad
+ V_b(x,t)=A(t)\left(1-\frac{x^2}{r(t)^2}\right)_+
+       \quad (0<t<1)
+\]
+and take $V_b=0$ otherwise. Differentiating and using
+$(2-b)w+(1-(2-b)u)^2=1$ gives
+\[
+ r'=v,\qquad r''=-A/r,\qquad
+ r A^{3/2}=\frac{1+b}{3\sqrt3},\qquad \int_0^t A(s)\dd s=u .
+\]
+At $t=0$ we have $r(t)\asymp t^{3/4}$ and $A(t)\asymp t^{-1/2}$.
+For $b>0$ the other endpoint is regular, with $r(1)=R_b$
+and $r'(1)/r(1)=1-b^{-2}$. When $b=0$ the formulas give
+the unit pin of \eqref{fanshape} with $z=2u-1$.
+
+For a path $\gamma$ from zero, the square identity
+\eqref{picone} on $[0,t]$ gives
+\begin{equation}\label{eq:airyboundpath}
+ \int_0^t(\dot\gamma^2+V_b(\gamma,s))\dd s
+ \ \ge\ u+\frac{r'(t)}{r(t)}\gamma(t)^2 .
+\end{equation}
+Indeed replacing the positive part by its argument only
+decreases the integral, and the initial boundary term vanishes
+since $\gamma(s)^2=o(s)$. Equality holds on the entire family
+$\gamma(s)=\lambda r(s)$, $|\lambda|\le1$. For $b>0$, taking
+$t=1$ gives the required action at every point of $K_b$, with
+equality for the path with $\lambda=y/R_b$. The pin case follows
+from Proposition~\ref{optimal}.
+
+\smallskip\noindent\emph{Optimality and cost.}
+Each smooth feasible $V$ therefore satisfies
+$\int_0^1(V-V_b)(\lambda r(t),t)\dd t\ge0$ for $|\lambda|\le1$.
+Multiplying by $(1-\lambda^2)^{3/2}$ and changing variables
+$x=\lambda r(t)$ as in \eqref{dualcert} gives
+$\int V_b^{3/2}(V-V_b)\ge0$. H\"older gives
+$\|V\|_{5/2}\ge\|V_b\|_{5/2}$. Conversely $V_b$ can be
+approximated in $L^{5/2}$ with uniformly small error in every
+path integral. Cut off the two short end intervals in time,
+losing at most the integral of $A$ there on every path, then
+mollify the continuous compactly supported remainder uniformly.
+The $L^{5/2}$ loss at the ends tends to zero since
+$r A^{5/2}$ is a constant times $A$. To restore exact
+feasibility, if the uniform action error is $\eta$, mix the
+approximant with weight $\eta/(1+\eta)$ of a fixed smooth
+potential feasible for the ceiling lowered by one.
+Thus the limiting optimal potential in \eqref{eq:airyVopt}
+is $V_b$. Using $\int_{-1}^1(1-\lambda^2)^{5/2}\dd\lambda
+=5\pi/16$, the cost is
+\[
+ c_*\int V_b^{5/2}
+ =\frac{4\sqrt3}{5\pi}\frac{5\pi}{16}
+   \frac{1+b}{3\sqrt3}\int_0^1 A(t)\dd t
+ =\frac{1+b}{12}.
+\]
+
+\smallskip\noindent\emph{The unconstrained continuation.}
+As in Corollary~\ref{cor:QRSlice}, the averaged edge formula
+\eqref{eq:QRnatural} is the negative minimum path action for
+this representative. The perturbations in Section~\ref{sec:fan}
+apply because $A$ is integrable and $V_b$ is spatially continuous
+at each interior time. This identifies the edge on $K_b$.
+For $y>R_b$ the tangent endpoint $r(t)+(1-t)r'(t)$ decreases
+strictly from infinity to $R_b$, since its derivative is
+$(1-t)r''(t)<0$. At $b=0$ the endpoint limit uses
+$(1-t)r'(t)=O((1-t)^{3/4})$. Choose the unique tangent
+ending at $y$. Combining \eqref{eq:airyboundpath} with the
+kinetic bound from $(x,t)$ to $(y,1)$ gives
+\[
+ u+\frac{r'(t)}{r(t)}x^2+\frac{(y-x)^2}{1-t}.
+\]
+The quadratic coefficient is $y/((1-t)r(t))>0$ and the
+minimum occurs at $x=r(t)$. Following $r$ to this point and
+then its tangent attains the bound, since concavity keeps
+the tangent outside the penalty. The value is $u+yv(t)$.
+Reflection gives the other side. The stationary process is
+translation invariant. The corresponding paths shift by $ct$
+because the change in kinetic energy under $\gamma(t)\mapsto
+\gamma(t)+ct$ is $2c\gamma(1)+c^2$.
+\end{proof}
+
+For the plots it is convenient to use the following equivalent
+expressions on the two outer arcs, obtained by substitution in
+\eqref{eq:airywing},
+\begin{equation}\label{eq:airyplot}
+ |y|=\frac{(1-u)(1-u+b)+b^2u}{\sqrt{(1+b)w}},\qquad
+ S_b(y)=-\frac{u(1+b-u^2)}{(1+b)(2-(2-b)u)}.
+\end{equation}
+For $b=0$ these simplify to $|y|=(1-u)^{3/2}/\sqrt{2u}$ and
+$S_0(y)=-u(1+u)/2$. In particular $S_b(y)$ tends to zero
+at infinity. Differentiating \eqref{eq:airywing} for $y>R_b$
+gives $H_b'(y)=-2v(t)$ and
+\begin{equation}\label{eq:airyconcave}
+ H_b''(y)=-\frac{2}{1-t},\qquad S_b''(y)=-\frac{2t}{1-t}<0.
+\end{equation}
+Indeed $\dd y/\dd t=(1-t)r''$ and $\dd u/\dd t=-r r''$.
+Thus $S_b$ increases strictly on the right outer arc and is
+concave there. For $b>0$ the arc meets the central parabola
+with matching first derivative. The central curvature changes
+sign at $b=1$ in parabolic coordinates, explaining the flat
+segment in row~(c).
+
+
+\subsubsection*{Why the top line follows the continuation}
+The occupation measure accounts for the bulk of the lines. It
+can miss one exceptional line above the edge. For the examples in
+Figure~\ref{fig:airycases}, concavity of the \emph{stationary}
+edge separately on the two outer intervals allows a comparison
+that controls this last line.
+
+\begin{cor}[Conditional shapes in Figure~\ref{fig:airycases}]
+\label{cor:airyshapes}
+For every $b\ge0$, compact interval $I$ and $\varepsilon>0$,
+\begin{equation}\label{eq:airyclln}
+ \lim_{n\to\infty}
+ \PP\big(\|Z_n-H_b\|_I>\varepsilon\mid\mathcal W_{n,b}\big)=0 .
+\end{equation}
+The translated version holds with the profiles in
+Proposition~\ref{prop:airyfamily}. For $b>0$ imposing the
+same quadratic ceiling on the whole line gives the same cost
+and the same conditional profile. In particular the plateau
+of $H_1$ extends exactly from $-1/\sqrt2$ to $1/\sqrt2$ when
+the maximum of the parabolic process is constrained to be at
+most $-1$.
+\end{cor}
+\begin{proof}
+\emph{Locating a line just below the edge.}
+Enlarge $I$ to $[-L,L]$ with $L>R_b$. We may increase $L$
+further below. On this strip the empirical trajectory measure
+$\Pi_n$ of the stationary lines, conditionally on $\mathcal W_{n,b}$,
+converges in probability to the unique minimizing trajectory
+measure $\Pi^*$. Indeed the proof of
+Corollary~\ref{cor:QRconditional} applies directly to a closed
+complement of a trajectory neighborhood. Uniqueness follows
+from uniqueness of the minimizing full-plane pair and its
+ordered quantiles. Its slice at $y$ has upper edge $S_b(y)$.
+The unconditioned trajectory measure converges by the same
+good LDP to the equilibrium measure with edge zero.
+
+Here is a useful consequence in either case. Write $S$ for
+the corresponding continuous edge. For every $\eta>0$ and all
+sufficiently small fixed $m>0$, with $k=\lceil mn\rceil$,
+\begin{equation}\label{eq:airyrankcl}
+ S-\eta\le Y_{n,k+1}\le S+\eta
+ \quad\text{on }[-L,L]\quad\text{with probability tending to one}.
+\end{equation}
+For the upper inequality test the empirical measure against
+$1\wedge(\max_{[-L,L]}(\gamma-S))_+/\eta$. Its limiting integral
+is zero by continuity and a countable dense set of times. A
+violation by line $k+1$ contributes at least $(k+1)/n$.
+For the lower inequality fix $y$. Positive limiting mass lies
+above $S(y)-\eta/2$ at $y$, by the definition of support.
+By continuity, for some closed relative neighborhood $D_y$
+of $y$ a positive mass of paths satisfies
+$\min_{D_y}(\gamma-S)>-\eta$. Indeed the countable union over
+shrinking neighborhoods contains the preceding positive-mass
+set. The continuous trajectory test
+$1\wedge(\eta+\min_{D_y}(\gamma-S))_+$ thus has positive integral.
+Cover the strip in the parameter direction by finitely many
+such neighborhoods and take $2m$ less than all these integrals.
+With high probability more than $k$ paths meet the strict
+inequality throughout each neighborhood. Ordering proves
+\eqref{eq:airyrankcl}. In particular the top curve has the
+required lower bound everywhere. The conditioning gives its
+upper bound on $K_b$.
+
+\smallskip\noindent\emph{Comparison after a concave shift.}
+On a compact interval $D$ consider $k$ ordered variance-$2/n$
+bridges above a continuous floor. Suppose all of them are
+shifted by the same smooth concave function $h$. The shifted
+law stochastically dominates the ordered bridge law with the
+new endpoints and the shifted floor. In fact subtracting the
+affine chord of $h$ reduces the change of mean to a zero-endpoint
+Cameron--Martin shift. Relative to the latter bridge law the
+density of the shifted paths $X_i$ is proportional to
+\[
+ \exp\left\{-\frac n2\int_D h''(y)
+                         \sum_{i=1}^k X_i(y)\dd y\right\}.
+\]
+Integration by parts gives the displayed sign, and terms
+depending on the endpoints alone enter the normalization.
+This density is increasing. The ordered law above a floor is
+associated by the grid argument of Lemma~\ref{lem:QRbridges}.
+For clarity, a weak floor constraint at finitely many grid
+points preserves the lattice inequality. Take dense grids for
+the floor raised by $1/j$, then let $j\to\infty$ to obtain
+strict avoidance by compactness and continuity. For large $j$
+strictly separated admissible endpoints ensure positive
+conditioning probability. Association passes to these limits
+and applies to the density by truncation. This proves the
+comparison.
+
+\smallskip\noindent\emph{Ruling out a detached line.}
+Put $\eta=\varepsilon/8$ and increase $L$ until
+$S_b(\pm L)>-\eta/2$. Consider $D=[R_b,L]$.
+With conditional probability tending to one,
+\[
+ Z_{n,k+1}\le H_b+\eta\ \text{on }D,\qquad
+ Z_n\le H_b+\eta\ \text{at both endpoints of }D.
+\]
+The first statement follows from \eqref{eq:airyrankcl}.
+At $R_b$ use the constraint. At $L$ the event $Y_{n,1}(L)\le
+\eta/2$ has unconditioned probability tending to one and is
+positively correlated with the conditioning event. These bounds
+are measurable in the exterior data for resampling the top $k$
+lines on $D$. The conditioning imposes no further restriction
+on the interior of $D$.
+
+Take an independent unconditioned copy $\widetilde Z_{n,i}$.
+By \eqref{eq:airyconcave} the continuous $S_b$ is concave on
+$D$, including its left endpoint. Choose a smooth concave $h$
+with $\|h-(S_b+4\eta)\|_D<\eta/2$. One construction uses
+piecewise linear interpolation, extension by the two end slopes
+and convolution. This works even at the cusp. For $m$ small
+enough to use \eqref{eq:airyrankcl} for both laws, the shifted
+reference floor $\widetilde Z_{n,k+1}+h$ is at least $H_b+2\eta$
+on $D$ with probability tending to one. In particular the
+shifted endpoints of all $k$ reference curves are higher than
+the corresponding conditioned endpoints on the two good exterior
+events.
+
+Fix both sets of good exterior data. First raise the conditioned
+endpoints and floor to the shifted reference data by
+Lemma~\ref{lem:QRbridges}. Then apply the concave shift comparison.
+For every increasing event on the top path its conditional
+probability is bounded above by that for
+$\widetilde Z_{n,1}+h$ given the reference exterior. Integrating
+over the independent exterior data and charging the complements
+of the good events gives
+\[
+ \PP\big(\sup_D(Z_n-H_b)>6\eta\mid\mathcal W_{n,b}\big)
+ \le o(1)+\PP\big(\sup_D(\widetilde Z_{n,1}+h-H_b)>6\eta\big)
+ =o(1)
+\]
+by \eqref{upperbound}. The left interval is identical by
+reflection. This proves \eqref{eq:airyclln}. Translation
+follows by stationarity.
+
+\smallskip\noindent\emph{Extending the constraint.}
+For $b>0$ the central stationary parabola is convex and tangent
+to each concave outer arc at the corresponding endpoint.
+Consequently $S_b(y)\le-1+y^2/b^2$ everywhere. Imposing the
+ceiling on any larger compact interval therefore leaves the
+minimizing pair and the cost unchanged by \eqref{eq:QRwall}.
+The preceding trajectory argument still applies. In the bridge
+comparison an extra upper constraint on $D$ only decreases
+the conditional probability of an increasing event by association,
+for almost every admissible exterior. Finally choose $L>b$
+large enough to contain the interval of interest. By
+\eqref{upperbound}, $Y_{n,1}(y)\le -1+y^2/b^2$ simultaneously
+for $|y|\ge L$ with probability tending to one. The same holds
+conditionally on the compact ceiling by positive association
+and exhaustion of the exterior by compacts. This proves the
+whole-line assertions.
+\end{proof}
+
+\FloatBarrier
 \section{Reading a local cost from one Airy sheet}\label{sec:sheet}
 A box test observes paths at every time scale and confines them
 spatially. Here we replace it by observations at times zero and one,
@@ -6190,6 +6650,10 @@ S.~Das, D.~Dauvergne and B.~Vir\'ag,
 \bibitem[DOV]{DOV}
 D.~Dauvergne, J.~Ortmann and B.~Vir\'ag,
 \emph{The directed landscape}, \arx{1812.00309v7}.
+\bibitem[DT]{DT}
+S.~Das and L.-C.~Tsai,
+\emph{Solving marginals of the LDP for the directed landscape},
+\arx{2405.17041v2}.
 \bibitem[GGH]{GGH}
 S.~Ganguly, V.~Ginsburg and Z.~Himwich,
 \emph{Temperature chaos in directed polymers}, \arx{2607.18194v1}.

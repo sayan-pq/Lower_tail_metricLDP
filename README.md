@@ -46,6 +46,16 @@ For $a>0$, the draft computes three costs in these coordinates.
 | $Z_n(y)\le -a$ for every real $y$ | $a^3/6$ | Corollary 9.9 |
 | $Z_n(y)\le -y^2-a$ on $[-L/2,L/2]$ | $4La^{5/2}/(15\pi)+o(L)$ as $L\to\infty$ | Proposition 9.1 |
 
+### Optimal profiles under lower-tail conditioning
+
+Figure 2 compares a single pin with three interval ceilings. Each row shows the parabolic profile, the stationary profile obtained by adding $y^2$, and the optimal paths in spacetime. The rust point or arc marks the imposed constraint. The dashed green curve shows how the profile continues outside the observation set.
+
+![Four Airy₂ profiles with their optimal paths. The off-center pin forms a cusp. The interval constraints give a rounded dip, a plateau, and a downward-curving arc.](paper/airy-lower-tail-shapes.png)
+
+[Figure 2 as a vector PDF](paper/airy-lower-tail-shapes.pdf) · [Editable TikZ source](paper/airy-lower-tail-shapes.tex)
+
+Proposition 9.10 gives the formulas. Corollary 9.11 proposes a proof of convergence of the conditioned top line to these profiles. The flat case gives a plateau on $[-1/\sqrt{2},1/\sqrt{2}]$ when the maximum is constrained to be at most $-1$. The paired views follow the upper-tail examples in [Das and Tsai, Figures 1–6](https://arxiv.org/pdf/2405.17041#page=5).
+
 ## Widely separated directions
 
 Theorem 15.1 gives a proposed answer to the cost-sharing question. Let $\kappa(P)$ be the cost per unit area of imposing a finite list $P$ of affine ceilings. Write $Q^{[v]}$ for a second list with all its velocities shifted by $v$. The joint cost approaches the sum of the two costs as the velocities separate.
@@ -54,7 +64,7 @@ $$
 \lim_{|v|\to\infty}\kappa(P\cup Q^{[v]})=\kappa(P)+\kappa(Q).
 $$
 
-The argument uses [temporal black noise](https://arxiv.org/abs/2404.16801) and [spatial reconstruction of the landscape](https://arxiv.org/abs/2607.18194) to separate two contributions to relative entropy. Figure 4 illustrates the geometry.
+The argument uses [temporal black noise](https://arxiv.org/abs/2404.16801) and [spatial reconstruction of the landscape](https://arxiv.org/abs/2607.18194) to separate two contributions to relative entropy. Figure 5 illustrates the geometry.
 
 Corollary 15.5 gives $\beta=\infty$, where $\beta$ is the supremum of the ratio of joint cost to scalar cost. A smooth, compactly supported potential $V\ge 0$ with $V\not\equiv 0$ can impose a finite-cost ceiling from one source, yet the metric $e_V$ it defines has **infinite rate** when tested on all pairs.
 
@@ -87,7 +97,7 @@ This characterization is deterministic given the variational formula and the pro
 
 ## Building the paper
 
-Both the source and the compiled PDF are in [paper/](paper/). The source includes all four TikZ figures and the bibliography. With TeX Live and `latexmk` installed, run the following from the repository root.
+Both the source and the compiled PDF are in [paper/](paper/). The source includes all five TikZ figures and the bibliography. With TeX Live and `latexmk` installed, run the following from the repository root.
 
 ```sh
 cd paper
