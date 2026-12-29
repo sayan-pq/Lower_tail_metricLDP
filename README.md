@@ -4,7 +4,7 @@
 
 How unlikely is it that the directed landscape lies below a prescribed ceiling for many pairs of endpoints at once? A single low passage requires every competing path to have small weight. When several passages cross the same region in different directions, how much of that cost can they share?
 
-**Research status.** This AI-assisted draft presents proposed proofs for review. The new arguments, including the separation result in Section 15, have not been independently verified.
+**Research status.** This AI-assisted draft presents proposed proofs for review. The new arguments, including the Airy₂ results in Section 9 and the separation result in Section 15, have not been independently verified.
 
 ## Main result
 
@@ -23,8 +23,28 @@ The minimum ranges over continuous directed metrics satisfying the reverse trian
 
 - **A common source or target** (Theorem 1.2). The cost is the infimum of $\frac{4\sqrt{3}}{5\pi}\int V^{5/2}\,dx\,dt$ over smooth, compactly supported, nonnegative potentials. A feasible potential must raise the action $\int(\dot\gamma^2+V(\gamma(t),t))\,dt$ of every path between each prescribed pair to at least the negative of its ceiling.
 - **A single low passage** (Section 8). A drop of depth $a>0$ below the parabola over time $\tau$ costs $a^3/(12\tau)$. The paper computes the optimizing potential and the family of optimal paths. Conditional on $L_n((0,0),(0,1))\le-a$, the midpoint profile $L_n((0,0),(x,1/2))$ converges in probability to $-a/2$ uniformly on $|x|\le\sqrt{a/8}$.
-- **A long ceiling for the Airy₂ process** (Proposition 9.1). For passages from $(0,0)$ to $(y,1)$ with $|y|\le L/2$ and ceiling $-y^2-a$, the cost per unit length tends to $4a^{5/2}/(15\pi)$ as $L\to\infty$. Section 9 also derives the corresponding lower bound from the [Airy occupation measure principle of Quastel and Rodriguez](https://arxiv.org/abs/2612.23660).
+- **The parabolic Airy₂ process** (Section 9). The draft derives a functional large deviation principle on compact sets and identifies the rate with the minimum of the Quastel–Rodriguez action under a ceiling.
 - **Several sources** (Theorem 1.3 and Sections 10–11). The joint cost of finitely many directions can be recovered from a long interval on a single Airy sheet. Even with all starting times zero and ending times one, the scalar potential formula can underestimate the cost by an arbitrarily large factor.
+
+## From the landscape to the Airy₂ process
+
+At time one, the landscape from the origin has the law of $Z_n(y)=n^{-2/3}\mathcal A_2(n^{1/3}y)-y^2$ after rescaling. For a compact set $K$ and $f\in C(K)$, Theorem 9.2 gives the proposed rate in the uniform topology at speed $n^2$,
+
+$$
+J_K(f)=\min_{e:\ e((0,0),(y,1))\le f(y)\ \forall y\in K}\mathcal I(e).
+$$
+
+The metric bounds give the probability of staying below the ceiling. Brownian Gibbs resampling then moves the top curve into a uniform neighborhood of $f$ at no additional cost on the $n^2$ scale.
+
+[Quastel and Rodriguez](https://arxiv.org/abs/2612.23660) study the occupation measure of **all** Airy lines. A single line carries mass $1/n$, so it can cross a ceiling without affecting the limiting measure. Theorem 9.3 uses their trajectory LDP and a resampling estimate to identify $J_K(f)$ with the minimum of their density and current action under the stationary ceiling $f(y)+y^2$. Theorem 9.6 gives a dual formula on paths and Section 9.6 constructs convergent upper and lower bounds.
+
+For $a>0$, the draft computes three costs in these coordinates.
+
+| Constraint on the parabolic process | Cost at speed $n^2$ | Reference |
+| --- | --- | --- |
+| $Z_n(0)\le -a$ | $a^3/12$ | Corollary 9.8 |
+| $Z_n(y)\le -a$ for every real $y$ | $a^3/6$ | Corollary 9.9 |
+| $Z_n(y)\le -y^2-a$ on $[-L/2,L/2]$ | $4La^{5/2}/(15\pi)+o(L)$ as $L\to\infty$ | Proposition 9.1 |
 
 ## Widely separated directions
 
