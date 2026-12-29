@@ -1,0 +1,2335 @@
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype}
+\usepackage[letterpaper,textwidth=6.18in,textheight=9.0in,centering,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{xcolor,tikz,placeins}
+\usetikzlibrary{arrows.meta}
+\definecolor{navy}{rgb}{0.06,0.19,0.32}
+\definecolor{pine}{rgb}{0,0.34,0.33}
+\definecolor{rust}{HTML}{A3401A}
+\definecolor{aqua}{HTML}{D4EFEB}
+\definecolor{slate}{HTML}{567080}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=pine,urlcolor=pine,
+pdftitle={Metric lower tails of the directed landscape and joint costs on the Airy sheet}]{hyperref}
+\usepackage{bookmark}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\emergencystretch=1em
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\rd}{\mathrm d}
+\newcommand{\e}{\varepsilon}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\dist}{\operatorname{dist}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\title[Lower tails of the directed landscape]{Metric lower tails of the directed landscape\\ and joint costs on the Airy sheet}
+\date{Research draft, December 2026}
+\subjclass[2020]{Primary 60F10. Secondary 60G60, 60K35}
+\keywords{Directed landscape, metric composition, Airy sheet, lower deviations, optimal paths}
+\begin{document}
+\begin{abstract}
+We study simultaneous upper constraints on the values of the
+directed landscape. The natural speed for a depression of order one
+in the small-noise scaling is $\e^{-3}$. We give a counterexample
+to an unrestricted large deviation principle at this speed and
+propose a proof of matching variational bounds for decreasing events.
+For a common source the proposed rate minimizes the integral of
+a spacetime penalty to the power $5/2$. We compute the single-pin
+optimizer and derive a conditional plateau at the middle time.
+For general sources we recover the joint cost of several directions
+from a single Airy sheet. We characterize the metrics of finite
+rate by their short straight increments and give a second criterion
+using derivatives from fixed sources. The cost of a uniform depression
+of the centered sheet determines whether one scalar potential
+suffices to characterize this domain.
+\end{abstract}
+\maketitle
+\noindent\emph{Research status.} This manuscript presents proposed
+proofs for review. The new arguments have not been independently
+verified. The general local energy is defined by a limit, and its
+explicit evaluation for two different directions remains open.
+\tableofcontents
+
+\section{Metric ceilings and main results}\label{sec:intro}
+A single value of the directed landscape measures the best passage
+between two spacetime points. A lower deviation requires every
+competing path to have small weight. With several pairs of endpoints
+a further question arises. How much can the cost of depressing
+one passage be shared by the others? We consider all ordered pairs
+at once and allow their time intervals to overlap.
+Write $p=(x,s)$, $q=(y,t)$ and $p\prec q$ if $s<t$. Put
+$\cD=\{(p,q):p\prec q\}$, $\Delta x=y-x$, $\Delta t=t-s$, and
+$d(p,q)=-(\Delta x)^2/\Delta t$. For the directed landscape $\cL$ of
+\cite{DOV}, consider
+\begin{equation}\label{scale}
+ L_n(p,q)=n^{-1}\cL(np,nq)
+ \ \stackrel{\rm law}{=}\
+ \e\,\cL(x/\sqrt\e,s\,;y/\sqrt\e,t),\qquad
+ \e=n^{-2/3}.
+\end{equation}
+We allow real $n\to\infty$. The speed is $n^2=\e^{-3}$.
+Let $\cE$ be the space of continuous real fields $e$ on $\cD$
+satisfying $e(p,q)+e(q,r)\le e(p,r)$ for $p\prec q\prec r$.
+Use the ambient space $X=C(\cD)$ with locally uniform convergence.
+The metric subspace $\cE$ is closed. Say $A\subset X$ is decreasing
+if $e\in A$, $e'\in X$, $e'\le e$ imply $e'\in A$. We take the
+interior and closure in $X$. A metric ceiling
+is the requirement $e|_K\le g$, for compact $K\subset\cD$ and $g\in C(K)$.
+
+\begin{theorem}[One-sided bounds]\label{main}
+There is a nonincreasing lower semicontinuous $\cI:\cE\to[0,\infty]$
+such that, for any decreasing Borel set $A\subset X$,
+\begin{align}
+ -\inf_{A^\circ\cap\cE}\cI
+ &\le\liminf_{n\to\infty} n^{-2}\log\PP(L_n\in A)\nonumber\\
+ &\le\limsup_{n\to\infty} n^{-2}\log\PP(L_n\in A)
+ \le-\inf_{\overline A\cap\cE}\cI .\label{bounds}
+\end{align}
+For every metric ceiling the weak and strict versions have the same
+limit,
+\begin{equation}\label{ceiling}
+ \lim_{n\to\infty}-n^{-2}\log\PP(L_n|_K\le g)
+  =\min_{e\in\cE,\ e|_K\le g}\cI(e)
+  =\sup_{S\subset K\ {\rm finite}}J_S(g|_S).
+\end{equation}
+The finite costs $J_S$ are given by \eqref{finite} below and
+$\cI(e)=\sup_{S\subset\cD\ {\rm finite}}J_S(e|_S)$.
+Its zero set in $\cE$ is $\{e:e\ge d\}$.
+\end{theorem}
+
+\begin{theorem}[Common source]\label{common}
+If $K=\{(p,q):q\in B\}$ for a fixed $p$ and a compact set $B$ of
+later points, the cost in \eqref{ceiling} is
+\begin{equation}\label{potential}
+ \boxed{\displaystyle
+ \frac{4\sqrt3}{5\pi}
+ \inf_{\substack{V\in C_c^\infty(\R^2),\ V\ge0\\
+                    e_V(p,q)\le g(p,q),\ q\in B}}
+     \int_{\R^2} V(x,t)^{5/2}\dd x\dd t ,}
+\end{equation}
+where
+\begin{equation}\label{metric}
+ e_V(x,s\,;y,t)=
+ -\inf_{\substack{\gamma\in H^1([s,t])\\\gamma(s)=x,\ \gamma(t)=y}}
+       \int_s^t\big(\dot\gamma(r)^2+V(\gamma(r),r)\big)\dd r.
+\end{equation}
+The same statement holds for a common target.
+\end{theorem}
+
+The value \eqref{metric} obeys exact metric composition by splitting
+paths. A pin of depth $a$ relative to $d$ over time $\tau$ costs
+$a^3/(12\tau)$. Section~\ref{sec:fan} derives the constant in
+\eqref{potential} from this fact. Several sources can ask for
+different slopes at the same spacetime point. Our general formula
+retains these slopes, with a local cost given by a box limit. We do
+not assume that one scalar potential describes all such constraints.
+
+The common-source problem allows every target to have a different
+end time. The Airy sheet problem fixes two times and
+allows both spatial endpoints to vary. Neither set of observations
+contains the other. This distinction matters for the local rate.
+
+\begin{theorem}[Reduction to the Airy sheet]\label{thm:announce}
+Write $c_*=4\sqrt3/(5\pi)$ and let $J_S$ be the cost in
+\eqref{ceiling} on a finite list of pairs. Put
+\[
+ P_S(g)=c_*\inf\left\{\int_{\R^2} V^{5/2} :
+           V\in C_c^\infty(\R^2),\ V\ge0,\ e_V|_S\le g\right\}.
+\]
+Then $P_S(g)\le J_S(g)$. If strict inequality holds for some finite
+data, it holds for some finite data with all starting times zero
+and all ending times one. More precisely, restricting to such data
+does not change the supremum of $J_S(g)/P_S(g)$ over positive
+denominators. In fact the scalar formula is valid for all finite
+data if and only if
+\[
+ \lim_{L\to\infty}\lim_{n\to\infty}
+ \frac{-1}{n^2 L}\log\PP\left(
+ \sup_{\substack{0\le x\le L\\|v|\le\sqrt L}}
+ [L_n(x,0\,;x+v,1)+v^2]\le-1\right)=c_* .
+\]
+\end{theorem}
+
+Theorem~\ref{thm:announce} follows from Corollary~\ref{scalar}, Theorem~\ref{thm:ratio} and Corollary~\ref{cor:uniform}.
+The single-source formula
+\eqref{potential} and the Airy sheet test in
+Section~\ref{sec:sheet} have distinct long-interval constants.
+For the common-source slice with ceiling $-y^2-a$ the cost per unit
+length tends to $4a^{5/2}/(15\pi)$, as derived in
+Section~\ref{sec:long}. If we impose $L_n(x,0\,;x+v,1)\le -a$
+for $0\le x\le L$ and $|v|\le\sqrt a$, the cost per unit length
+tends to $c_*a^{5/2}$. This test constrains a continuum of directions
+from every source.
+
+\subsection{Which metrics have finite rate?}
+The supremum over finite sets in Theorem~\ref{main} defines the
+rate without specifying its effective domain. To test a given metric,
+we measure its loss relative to $d$ on short straight segments.
+Write $z=(x,t)$ and $w_v=(v,1)$. When the limit exists, put
+\[
+ G_e(z,v)=\lim_{h\downarrow0}
+     \left[-v^2-\frac{e(z,z+hw_v)}h\right]_+ .
+\]
+Theorem~\ref{thm:domain} gives the exact criterion. For each rational
+velocity the dyadic difference quotients inside the limit, with
+positive part taken, must be bounded in $L^{5/2}(\R^2)$. This
+ensures existence of the profile and rules out singular losses.
+The remaining condition is integrability of the local cost of
+the full velocity profile. Its integral equals $\cI(e)$.
+Theorem~\ref{thm:source} gives the alternative criterion using
+weak derivatives of $z\mapsto\min\{e(p,z),d(p,z)\}$ for rational $p$.
+
+The distinction between a ceiling from one source and a prescribed
+metric is particularly sharp for the potential in \eqref{metric}.
+For $0\ne V\in C_c^\infty(\R^2)$, $V\ge0$, we obtain
+\[
+ \cI(e_V)=\left(\lim_{L\to\infty}\frac{U_L}{L}\right)
+            \int_{\R^2}V^{5/2}\dd z ,
+\]
+where $U_L$ is the cost of the uniform sheet constraint
+\eqref{eq:uniform}. The limit may be infinite. Its finiteness decides
+whether a scalar potential controls the entire finite-rate domain,
+while its equality to $c_*$ decides whether the scalar action gives
+the exact rate. See Section~\ref{sec:scalar-domain}.
+
+\subsection{Relation to the literature}
+The construction and symmetries of the landscape are due to
+Dauvergne, Ortmann and Vir\'ag \cite{DOV}. Das, Dauvergne and
+Vir\'ag \cite[Section 1]{DDV} raise the metric question at speed
+$\e^{-3}$. The different costs of positive and negative one-point
+fluctuations in their normalization lead to the obstruction below.
+Our localization argument uses independence for internal metrics
+from Ganguly, Ginsburg and Himwich \cite[Theorem 7.4]{GGH}.
+In particular, quantitative approximate independence of
+\emph{unrestricted} values is unnecessary. At a single deep pin,
+our conditional prediction concerns a family of nearly optimal
+passages. We discuss its relation to polymer delocalization
+\cite{BGS} after Corollary~\ref{plateau}.
+
+\section{Why the ordinary full LDP fails}\label{sec:obstruction}
+We first isolate an obstruction that only uses independent time
+increments and the two tails of a one-point distribution. The
+lower bound on small open neighborhoods would force the rate to
+charge each of many short negative increments. An additional large
+positive increment makes a union of such tests closed while
+costing very little at the chosen speed.
+
+\begin{theorem}[Obstruction to an ordinary full LDP]\label{obstruction}
+There is no function $I$ satisfying the usual LDP lower bound on
+all open sets and upper bound on all closed sets in $\cE$ at speed
+$n^2$. The obstruction applies in any topology with continuous
+point evaluations, provided the indicated events are measurable.
+\end{theorem}
+\begin{proof}
+For any family of vertical increments $u_i=((0,s_i),(0,t_i))$
+on finitely many disjoint time intervals of lengths $\tau_i$,
+independence and the one-point law \cite[Theorem 3.4]{DDV} force
+\begin{equation}\label{disj}
+ I(e)\ \ge\ \frac1{12}\sum_i\frac{(-e(u_i))_+^3}{\tau_i}.
+\end{equation}
+Indeed use the open-set lower bound on the events
+$L_n(u_i)<e(u_i)+\eta$ and then send $\eta\downarrow0$.
+
+For $j\ge1$ put $n_j=j^3$, $N_j=\lceil C n_j^2\rceil$ and split
+$[0,1]$ into $N_j$ equal time intervals. Write $u_{ji}$ for the
+corresponding vertical increments and $u_*=((0,2),(0,3))$. Let
+\[
+ F_j=\left\{e:e(u_*)\ge j,\quad
+        \frac{N_j}{12}\sum_{i=1}^{N_j}(-e(u_{ji}))_+^3\ge1\right\}.
+\]
+The union $F=\bigcup_jF_j$ is closed since the family is locally
+finite by the first coordinate test. By \eqref{disj}, $\inf_F I\ge1$.
+At $n=n_j$ the statistic in the second test is distributed as
+$(12 n_j^2)^{-1}\sum_i(-X_i)_+^3$ for independent GUE Tracy--Widom
+variables $X_i$. Choose $C>12/\EE(-X_1)_+^3$. The second test then
+holds with probability tending to one. Independently, the first
+test costs $-\log\PP(X_1\ge j n_j^{2/3})=O(j^{3/2}n_j)=o(n_j^2)$
+by \cite[Theorem 3.4]{DDV}. This contradicts the closed-set upper
+bound for $F$. The increasing test at $u_*$ is essential to the
+construction. The same example works if the increments are
+restricted to a fixed bounded spacetime box containing these tests.
+\end{proof}
+
+\subsection{Strategy for decreasing events}
+The unrestricted LDP obstruction uses a large upward excursion to
+make the union of tests closed. For a decreasing event we can impose
+a typical upper envelope at negligible relative cost, by positive
+association. Uniform lower estimates then yield compactness after
+conditioning. A field $e$ obtained this way bounds increments through
+the functions $z\mapsto e(p,z)$ because of the reverse triangle
+inequality. Log-concavity of lower probabilities allows us to smooth
+all these functions by the same convolution. Independence inside
+disjoint boxes bounds the probability of their local slope constraints
+from above. For the reverse estimate, positive association lets us
+overlap the boxes slightly, so that a geodesic crossing a tile boundary
+cannot evade the constraints. This comparison identifies the rate
+without interchanging a microscopic mesh limit with a large
+deviation limit.
+
+\section{Three properties of the landscape}\label{sec:inputs}
+We use the scaling, translation, reflection and shear laws of
+\cite[Lemma 10.2]{DOV}. In particular the centered field $\cL-d$ is
+shear invariant under $(x,t)\mapsto(x+ut,t)$. Almost surely there are
+geodesics for every pair \cite[Lemma 13.2]{DOV}. A geodesic realizes
+its value as a sum of increments along any finite partition.
+
+\subsection{Independence for internal metrics}
+For a bounded open convex region $Q$ write $\cL^Q$ for the supremum
+of landscape lengths over continuous paths staying in $Q$. Length
+is the infimum of the sums of increments along time partitions.
+Internal metrics are monotone in the field and at most $\cL$.
+For a subpath of a global geodesic lying inside $Q$ the internal and
+global values agree between its endpoints. For an open rectangle
+the internal metric is finite and continuous by
+\cite[Lemma 7.5]{GGH}. We use the independence of internal metrics
+in the disjoint open cells of a rectangular grid, by
+\cite[Theorem 7.4, property N3]{GGH}. Joint independence for a grid
+also follows by successive horizontal and vertical splits, since
+the internal metrics of subrectangles are measurable from the
+parent internal metric. Indeed lengths along paths in the
+subrectangle are unchanged on restriction to the parent, by the
+definition of length and its additivity on subintervals.
+We use parallelograms only when they are affine images of squares
+by a shear and KPZ dilation, in which case continuity and finiteness
+follow by symmetry.
+
+\subsection{Positive association and log-concavity}
+\begin{lemma}\label{association}
+Two decreasing Borel events of the landscape are positively
+correlated. For any finite list of pairs the probability of being
+below a vector of thresholds is log-concave in that vector. The
+latter property holds also for the internal metric of an open square
+and for systems of nonnegative linear combinations of evaluations.
+\end{lemma}
+\begin{proof}
+First consider ordinary evaluations. In the Brownian last passage
+approximation \cite[Theorem 1.5]{DOV}, restrict passage times to a
+finite mesh including the prescribed endpoints. Each centered
+scaled value is a maximum of affine functions of independent Gaussian
+increments, with nonnegative coefficients. The product correlation
+inequality gives association. The joint sublevel conditions are
+convex in increments and thresholds, so the Gaussian marginal
+inequality of Pr\'ekopa gives log-concavity. Refining the mesh and
+then taking the landscape limit preserves both properties. For
+log-concavity one may first add a common slack so that the finitely
+many scalar tests at both threshold vectors and their convex
+combination are continuity sets, and then decrease it to zero.
+Association passes first to bounded increasing continuous tests
+and then to coordinatewise lower closed sets by continuous
+decreasing approximations.
+
+For general decreasing events take compact subsets by inner regularity
+in the compact-open topology. The downward hull of a compact set is
+the decreasing intersection of its hull tests on the first $k$ points
+of a countable dense set, by compactness and continuity. Each such
+finite test is closed and decreasing. The hull lies inside the original
+event. This proves association by approximation. Equivalently one
+can work in the ambient space of continuous fields and use downward
+hulls there.
+
+Here are details for the internal sublevel tests. Confine the paths
+to a closed smaller square containing the endpoints in its interior.
+On a dyadic time partition maximize the sum of field increments over
+the allowed positions. Finite spatial meshes give nonnegative linear
+combination tests, and refining the spatial meshes gives the exact
+maximum on the partition. These maxima decrease on refining time.
+Their limit equals the supremum of lengths of confined paths. To
+see the nontrivial inequality when the limit is finite, take optimizers
+and pass diagonally to the dyadic positions. Sums on each coarser
+partition are at least the limit. In particular each increment between
+two dyadic times has a uniform lower bound, by bounding the initial
+and final pieces above using \cite[Corollary 10.7]{DOV}. The same
+parabolic bound then forces the positions to be uniformly continuous
+on dyadic times. The extended path stays in the closed square and
+has length at least the limit by approximation of partitions. An
+infinite negative limit is immediate. Exhausting the open square by
+closed ones now gives the internal value, since a path inside has
+compact image. All the passages to limits preserve joint sublevel
+log-concavity using the slack argument. For possibly infinite negative
+intermediate values only finite thresholds are needed.
+\end{proof}
+
+Internal ceiling events used below are decreasing. They can be treated
+as Borel decreasing tests using precisely the countable mesh limits
+in the proof, which agree almost surely for the countable dense
+evaluation pairs required by continuity.
+
+\subsection{A compactness estimate under decreasing conditioning}
+For $M\ge1$ let $D_M=[-M,M]^2$ and consider pairs with both endpoints
+there. There are $C_M,c_M>0$ such that for $A,n\ge1$
+\begin{equation}\label{lowerbound}
+ \PP\{\exists p,q\in D_M,\ p\prec q:
+   L_n(p,q)<d(p,q)-C_M(A+1)(\Delta t)^{1/4}\}
+ \le C_M e^{-c_M A^3 n^2}.
+\end{equation}
+To see this, at each mesh $h=2^{-k}$, $k\ge0$, take grid points with
+time step $h$ and space step $h^2$ in $D_{M+2}$. For all grid pairs
+with duration in $[h,10h]$ impose $L_n\ge d-Ah^{1/4}$. The failure
+probability is bounded by
+$\sum_{k\ge0} C_M h^{-6}\exp(-c A^3 n^2 h^{-1/4})$ by the lower
+Tracy--Widom tail, which has the asserted bound.
+
+For an arbitrary duration $\tau\le1$ choose $h$ with
+$8h\le\tau<16h$. Take the first grid time at or after $s+2h$ and
+the last at or before $t-2h$, and do the same with $h/2,h/4,\ldots$
+toward the endpoints. Round positions on the straight segment to
+the respective space meshes. Adjacent times on successive grids
+are separated by between one and four finer mesh steps. The central
+gap is between $2h$ and $12h$ and can be split at a middle grid
+time if needed. On the finite chain through level $k$ the extra
+kinetic energy due to rounding is $O(\sum_{\ell\le k} h_\ell^3)$
+apart from a telescoping linear term that vanishes as the outer
+endpoints tend to $p,q$. The errors in landscape values sum to
+$O(A\tau^{1/4})$. Apply the reverse triangle inequality and continuity
+to the chain endpoints. Longer intervals can be subdivided on the
+straight segment. This proves \eqref{lowerbound}.
+
+
+On each bounded time window $[-M,M]$ the upper bound
+\begin{equation}\label{upperbound}
+ L_n(x,s\,;y,t)\le d(x,s\,;y,t)+b_{n,M}(1+|x|+|y|)
+\end{equation}
+holds for all spatial endpoints with probability tending to one, for
+some deterministic $b_{n,M}\downarrow0$. Indeed apply
+\cite[Corollary 10.7]{DOV} to \eqref{scale}. The logarithmic factors
+are absorbed by the spatial factor and the power $(t-s)^{1/3}$,
+leaving $O_M(n^{-2/3}\log^2(2+n))$ times a tight random constant.
+The event in \eqref{upperbound} is decreasing.
+
+\begin{lemma}[Extraction]\label{extract}
+Suppose $A_n$ are decreasing events with
+$-n^{-2}\log\PP(A_n)\to C<\infty$, possibly along a subsequence.
+There is a further subsequence and a deterministic $e\in\cE$, with
+$d-C_M'(\Delta t)^{1/4}\le e\le d$ on bounded boxes, such that
+for every $M<\infty$ and $\eta>0$
+\begin{equation}\label{extractprob}
+ \limsup -n^{-2}\log\PP\{A_n,\ \|L_n-e\|_{D_M}<\eta\}\le C.
+\end{equation}
+The norm takes the supremum over all ordered pairs in the box,
+even at arbitrarily short times. The same argument gives asymptotic
+equicontinuity on each compact subset of $\cD$ on sets of conditional
+probability tending to one, uniformly for any family with
+$\PP(A_n)\ge\exp(-C' n^2)$ for fixed $C'$.
+\end{lemma}
+\begin{proof}
+Fix $C'>C$ for the extraction assertion. On each fixed box impose
+the complement of the bad event in
+\eqref{lowerbound} with $A$ sufficiently large depending on $M,C'$,
+and impose \eqref{upperbound}. The former fails with negligible
+conditional probability by division, the latter by
+Lemma~\ref{association}. By a diagonal choice impose these for all
+integer $M$ up to a slowly increasing cutoff with conditional
+probability $1-o(1)$.
+
+Any sequence of such fields with the geodesic property and $n\to\infty$
+has a locally uniformly convergent subsequence. Here is the modulus
+argument. On a compact set of pairs with durations bounded below,
+geodesics stay in a fixed larger box, by \eqref{upperbound} on the
+two pieces through any point and the uniform lower bound on the total.
+At time $s+\delta$ their displacement from the start is $O(\sqrt\delta)$,
+by the same comparison, and similarly at the end. To compare two
+nearby pairs, retain the middle of a geodesic for the first pair from
+$s+\delta$ to $t-\delta$, and connect the other endpoints to it.
+For fixed $\delta$ the two new parabolic connector costs differ from
+the old ones by $o(1)$ as endpoint separations vanish, uniformly on
+the larger box. The original pieces are bounded above by their
+parabolic values plus $o_n(1)$ and the new ones below by theirs minus
+$O(\delta^{1/4})$. Interchange the pairs and then send $\delta$ to
+zero. This gives asymptotic equicontinuity. The two bounds near zero
+duration also give convergence uniformly on all pairs in each $D_M$.
+
+For clarity, work with the centered fields $L_n-d$ extended by zero
+at equal times, as allowed by \cite[Corollary 10.7]{DOV}. For each
+integer $k$ the good sets for all sufficiently large $n$ admit a
+common finite $1/k$-net on $D_k$. Otherwise one could choose a
+separated sequence with $n\to\infty$, contradicting the preceding
+compactness. Let $k=k(n)$ increase slowly enough that the logarithm
+of the net size is $o(n^2)$. Choose a most probable net ball inside
+the conditioned good event, and a representative sample from that
+intersection. Extract a convergent subsequence of representatives.
+The ball intersections now give \eqref{extractprob}.
+\end{proof}
+
+\section{A local cost for simultaneous slopes}\label{sec:cell}
+For a finite list $P=(\alpha_1,\ldots,\alpha_k)$ of covectors
+$\alpha_i=(b_i,c_i)$ write
+$\ell_P(z)=\min_i \alpha_i\cdot z$, taking the minimum over an empty
+list as $+\infty$. For an open square $Q$ of side one set
+\begin{align}
+ B_n(Q,P,\delta)&=\{ L_n^Q(p,q)\le\ell_P(q-p)+\delta
+                               \text{ for all }p\prec q\text{ in }Q\},
+ \nonumber\\
+ \kappa(P)&=\lim_{\delta\downarrow0}\liminf_{n\to\infty}
+     -n^{-2}\log\PP(B_n(Q,P,\delta)).\label{cell}
+\end{align}
+Here $L_n^Q=n^{-1}\cL^{nQ}(np,nq)$. Use the same notation $B_n$
+for other domains. Repetitions do not matter and $\kappa(\varnothing)=0$.
+The small additive tolerance is outside the large-box limit.
+Positive probabilities at every fixed finite scale are not assumed.
+The convention $-\log 0=+\infty$ applies throughout.
+
+\begin{lemma}[Box limit]\label{box}
+For any bounded open parallelogram $D$ obtained from a square by
+translations, shears, or positive diagonal scalings, the expression
+in \eqref{cell} with $D$ in place of $Q$ equals $|D|\kappa(P)$
+also with $\limsup$. Here $|D|$ is area.
+\end{lemma}
+\begin{proof}
+For the lower bound on cost, fit disjoint open grid squares of side
+$r$ inside $D$. On each such square the internal event is necessary
+since restriction only decreases values. By independence and the
+isotropic change of scale the event in each has probability
+$\PP(B_{nr}(Q,P,\delta/r))$. First take $n\to\infty$ using the
+lower limit, then $\delta\downarrow0$, then $r\downarrow0$.
+
+For the opposite bound we give the gluing detail. Work in the
+unscaled field on $nD$. Fix $0<\theta<1/8$ and a large length $M$.
+Use a square grid of spacing $(1-2\theta)M$ and enlarge each grid
+cell about its center to an open square of side $M$. Use all cells
+whose closures before enlargement meet $nD$. In each enlarged square
+impose the internal bound by $\ell_P+\eta M$ and the ordinary bound
+by $d+\eta M$. Their individual probabilities are respectively
+$\PP(B_M(Q,P,\eta))$ and a number tending to one as $M\to\infty$
+for fixed $\eta>0$. The probability of the intersection is at least
+the product over all tests by Lemma~\ref{association}.
+
+Suppose a path inside $nD$ violates the desired bound with slack
+$\delta n$. Its length is at least $-C n$ with $C$ depending only
+on $D,P$. Split it greedily each time its spacetime displacement in
+sup norm from the previous cut reaches $\theta M/2$, keeping the
+final piece. The number $k$ of pieces is finite by uniform continuity.
+Each is inside one enlarged square. Put
+$E=\sum_j(\Delta x_j)^2/\Delta t_j$ over these pieces. By additivity
+of length, the two local bounds and Cauchy--Schwarz give
+\begin{equation}\label{glue}
+ E\le Cn+k\eta M,\qquad
+ k\le 1+\frac{2}{\theta M}\big(C_D n+\sqrt{C_D n E}\big).
+\end{equation}
+Dividing the first inequality by $n$ and substituting the
+second yields $E/n\le C'(1+\sqrt{E/n})$ for $\eta\le\theta$
+and $n\ge M$. Thus $E=O_{D,P}(n)$ uniformly in the mesh.
+The length is bounded by each linear increment on the whole path
+plus $k\eta M=O_{D,P}(\eta n/\theta)$. Choose $\eta$ small enough
+to contradict the violation. This applies to every finite-length
+path, so it proves the internal bound.
+
+The number of cells divided by $n^2$ tends to
+$|D|/((1-2\theta)^2 M^2)$ for fixed $M$. Let $n\to\infty$, then take
+$M\to\infty$ along a sequence realizing the lower limit at $\eta$.
+That lower limit is at most $\kappa(P)$. We obtain a cost at most
+$|D|\kappa(P)/(1-2\theta)^2$ for every $\delta>0$. Let $\theta$ go
+to zero. The empty list is immediate.
+\end{proof}
+
+For a singleton $\alpha=(b,c)$ the shear $x\mapsto x+ut$ sends its
+bound to $(b+2u,c+bu+u^2)$ by invariance after subtracting $d$.
+The dilation $(x,t)\mapsto(\lambda^2x,\lambda^3t)$ multiplies area
+by $\lambda^5$ and the field by $\lambda$. By Lemma~\ref{box},
+choosing $u=-b/2$ gives
+\begin{equation}\label{single}
+ \kappa(b,c)=C_0 (b^2/4-c)_+^{5/2},\qquad C_0=\kappa(0,-1).
+\end{equation}
+Here and below we suppress the singleton braces. An inactive plane
+$c\ge b^2/4$ costs zero because it dominates $d$.
+Initially $C_0$ could be infinite on the active side. For a list,
+monotonicity and positive association give
+\begin{equation}\label{sandwich}
+ \max_i\kappa(\alpha_i)\le\kappa(P)\le\sum_i\kappa(\alpha_i).
+\end{equation}
+Log-concavity from Lemma~\ref{association} and the equality of the
+two iterated limits show that $\kappa$ is convex jointly in the
+entries of a list of fixed size. The same association argument
+as in \eqref{sandwich}, applied to two lists, gives
+$\kappa(P\cup Q)\le\kappa(P)+\kappa(Q)$. Once $C_0<\infty$ is known this
+implies continuity.
+
+\section{From boxes to smooth height functions}\label{sec:planes}
+For a finite family of compact rectangles $R_i$ in spacetime and
+smooth functions $h_i$ on neighborhoods of them, define
+\begin{equation}\label{smoothcost}
+ \cA(h;R)=\int_{\R^2}
+   \kappa\big((\nabla h_i(z))_{i:\ z\in R_i}\big)\dd z .
+\end{equation}
+Gradients are in space, time order. Boundaries of rectangles in
+this integral are immaterial. We first derive a cost inequality
+for limits seen under decreasing conditioning.
+
+\begin{lemma}[Smoothing]\label{smooth}
+Let $e,C$ be as in Lemma~\ref{extract}. Suppose continuous functions
+$H_i$ on slightly enlarged rectangles satisfy
+\[
+ e(p,q)\le H_i(q)-H_i(p)
+ \quad(p\prec q\text{ in the enlargement of }R_i).
+\]
+Let $\varphi$ be a nonnegative smooth probability kernel supported
+in a ball smaller than the enlargement margins. Then $h_i=H_i*\varphi$
+satisfy $\cA(h;R)\le C$.
+\end{lemma}
+\begin{proof}
+For each fixed translation from the support of the kernel the event
+\[
+ L_n(p,q)\le H_i(q-u)-H_i(p-u)+\eta
+ \quad(p\prec q\text{ in }R_i,\ \text{all }i)
+\]
+has upper limiting cost at most $C$, by translation invariance
+and \eqref{extractprob}. In more detail, choose a single box large
+enough to contain all the translated rectangles. The probability
+in \eqref{extractprob} for this box at tolerance $\eta$ gives
+one lower bound $p_n$ valid for every translation $u$. Any finite
+convex average of threshold vectors therefore has probability at
+least $\prod_j p_n^{\lambda_j}=p_n$ on each finite set of pairs.
+The same lower probability bound holds
+for the whole system by dense exhaustion. This is the step that
+uses joint log-concavity.
+Uniform approximation of the convolution with finitely many
+translations gives the bound with $h_i$ and slack $2\eta$.
+
+Tile by disjoint open squares of side $r$. On each square keep the
+indices whose rectangles contain its closure. Replace $h_i$ by
+the tangent plane at the center. With $\omega$ a common modulus
+of the gradients, the extra slack is at most $C_1r\omega(2r)$.
+The internal tests are necessary and independent. Take $n\to\infty$
+along the extraction sequence for fixed $r$, choosing $\eta=r^2$.
+The resulting sum of areas times the lower limiting costs for unit
+squares at slack $\delta_r=2r+C_1\omega(2r)$ is at most $C$.
+Off the rectangle boundaries the lists converge pointwise as
+$r\downarrow0$. Replacing a converging list by its limit adds
+at most $\sqrt2$ times the maximum gradient discrepancy to the
+unit slack. Hence the lower limit of the cell costs is at least
+the value \eqref{cell} at the limiting list. Fatou's lemma proves
+the assertion, without assuming continuity of $\kappa$.
+\end{proof}
+
+\begin{cor}\label{finiteC}
+$C_0$ is finite.
+\end{cor}
+\begin{proof}
+Condition on $L_n(0,0\,;0,1)\le-1$, of limiting cost $1/12$.
+For its extracted $e$, take $H(z)=e((0,-\tau),z)$ on a neighborhood
+of $[-1,1]\times[0,1]$. The reverse triangle inequality gives the
+hypothesis of Lemma~\ref{smooth}. As $\tau\downarrow0$,
+$H(0,1)-H(0,0)\to e(0,0\,;0,1)\le-1$ by continuity and the short
+time bound. Choose $\tau$ and then the smoothing radius sufficiently
+small. The resulting $h$ has negative time derivative on a nonempty
+open subset of the rectangle. Equations \eqref{smoothcost} and
+\eqref{single} imply $C_0<\infty$.
+\end{proof}
+
+
+\begin{lemma}[Recovery for strict data]\label{recover}
+Fix a compact $K$ of pairs and $g\in C(K)$. There is $R_0$ depending
+only on $K$ and a lower bound for $g$ with the following property.
+For $R\ge R_0$ take finitely many rectangles
+$R_i=[-R,R]\times[s_i,t_i]$ and smooth functions $h_i$ as in
+\eqref{smoothcost}. Assign every $(p,q)\in K$ to a rectangle
+containing both endpoints. Suppose for some $\delta>0$ that
+\[
+ h_i(q)-h_i(p)\le g(p,q)-\delta
+ \qquad\text{for every pair assigned to }i.
+\]
+Then
+$\limsup -n^{-2}\log\PP(L_n|_K<g)\le\cA(h;R)$, where the strict
+inequality on $K$ is pointwise.
+\end{lemma}
+\begin{proof}
+Impose \eqref{upperbound} over the time horizon of $K$.
+For all large $n$, a geodesic for a pair in $K$ leaving $[-R,R]$
+has value strictly below $\min g$, provided $R_0$ is large enough.
+Indeed split at the first spatial exit. The parabolic contribution
+of the first part is at most minus the square of the distance from
+the start to the boundary divided by the time horizon. That of the
+other part is nonpositive. The sum of the errors is $o_n(1)(1+R)$.
+
+Fix $0<\theta<1/8$. Use the overlapping grid from Lemma~\ref{box}
+at side $r$ in macroscopic coordinates. For each enlarged square
+meeting the rectangles use all the indices it meets, with gradients
+at the square center, extending the functions in their neighborhoods.
+Impose the internal bounds by these planes with slack $\eta r$.
+Also impose on these squares the ordinary bound $d+\eta r$.
+Positive association, \eqref{upperbound} and Lemma~\ref{box}
+give an upper limiting cost at most
+\[
+ \sum_{\text{used squares }Q} r^2\,
+ \kappa\big((\nabla h_i(z_Q))_{i:\ Q\cap R_i\ne\varnothing}\big)
+\]
+for fixed $r,\eta,\theta$. Ordinary bounds have probability tending
+to one. For small $r$ the coverage includes all path pieces under
+consideration, using squares about grid cells that meet the rectangles.
+
+A violating geodesic has total length at least $\min g$. Partition
+it as in \eqref{glue} with $n$ there replaced by one and $M$ by $r$.
+For $\eta\le\theta$ its discrete energy is uniformly bounded and
+there are at most $1+C/(\theta r)$ pieces. For a path assigned to
+$i$, the internal bounds on those pieces telescope to an upper
+bound $h_i(q)-h_i(p)+O((\eta+\omega(2r))/\theta)$, since the
+linear approximation error per piece is $O(r\omega(2r))$.
+Choose $\eta$ then $r$ small relative to $\delta,\theta$ to rule
+out a violation. By continuity of $\kappa$ and the finite number
+of rectangles, the sum tends to $(1-2\theta)^{-2}\cA(h;R)$ as
+$r\to0$. Let $\theta\downarrow0$.
+\end{proof}
+
+\section{The rate for the whole metric}\label{sec:rate}
+For finite $S=\{(p_i,q_i)\}_{i=1}^k$, $p_i=(x_i,s_i)$,
+$q_i=(y_i,t_i)$ and thresholds $g_i$, use one rectangle
+$R_i=[-R,R]\times[s_i,t_i]$ per pair. Define
+\begin{equation}\label{finite}
+ \boxed{\displaystyle J_S(g)=\lim_{R\to\infty}
+ \inf_{\substack{h_i\text{ smooth near }R_i\\
+             h_i(q_i)-h_i(p_i)\le g_i,\ 1\le i\le k}}
+ \int_{\R^2}\kappa\big((\nabla h_i(z))_{i:\ z\in R_i}\big)\dd z .}
+\end{equation}
+The limit is nondecreasing in $R$ by restriction. For data drawn
+from a compact set of pairs and a bounded range of heights the
+costs are bounded uniformly even in $k$. Indeed use the same
+function $h(x,t)=-Dt\chi(x)$ for all labels, with $\chi$ a smooth
+compactly supported cutoff equal to one on all endpoint positions
+and $D$ sufficiently large. Repeating the same plane has no
+additional cost. The integrand vanishes outside a fixed box and is
+bounded by \eqref{single}. Convexity of $\kappa$ gives convexity of
+the infima and the limit. They are continuous in finite thresholds
+and are nonincreasing in each threshold.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For finite $S$, Lemma~\ref{recover} applied to slightly reduced
+thresholds, followed by continuity, proves
+\[
+ \limsup -n^{-2}\log\PP(L_n|_S<g)\le J_S(g).
+\]
+Conversely extract $e$ as in Lemma~\ref{extract} on a subsequence
+realizing the lower limiting cost $C$ of the weak ceiling. Then
+$e(p_i,q_i)\le g_i$. On a slightly enlarged rectangle take
+\[
+ H_i(z)=e((x_i,s_i-\tau),z).
+\]
+Its increments dominate $e$ by the reverse triangle inequality.
+As $\tau\downarrow0$ the difference $H_i(q_i)-H_i(p_i)$ tends to
+$e(p_i,q_i)$, since the short vertical increment tends to zero.
+For fixed $R$ choose first $\tau$ and then a common convolution
+radius sufficiently small to obtain the thresholds $g_i+\eta$.
+Lemma~\ref{smooth} shows that the infimum at these thresholds is
+at most $C$. Take $R\to\infty$ then $\eta\downarrow0$.
+This proves both limits for finite data.
+
+Set $\cI(e)=\sup_S J_S(e|_S)$ over finite lists. It is lower
+semicontinuous, and $\cI(e)=0$ if $e\ge d$ by the typical upper
+bound and continuity in finite thresholds. A single evaluation
+strictly below $d$ has positive cost by the one-point law, proving
+the zero-set assertion.
+
+For compact $K$ put $J_K(g)=\sup_{S\subset K\text{ finite}}J_S(g|_S)$.
+It is finite by the common cutoff above. Its restriction to constant
+shifts of $g$ is finite convex, hence continuous. The weak ceiling
+has lower limiting cost at least $J_K(g)$ by inclusion. For the
+opposite bound, at a fixed $\eta>0$ impose $g-2\eta$ on a sufficiently
+fine finite net $S$ of $K$. The finite costs are bounded by
+$J_K(g-2\eta)$, independently of the mesh. On conditional sets of
+probability tending to one, Lemma~\ref{extract} gives a common
+asymptotic modulus on $K$ depending only on this cost bound and $K$.
+In detail one chooses the constants in \eqref{lowerbound} for a
+probability bound $\exp[-n^2(J_K(g-2\eta)+1)]$ before fixing the
+net. The geometric modulus argument on these good sets is
+independent of the event. Explicitly, for nearby pairs at distance
+at most $\rho<\delta/2$, the connector argument costs at most
+$C_K(\delta^{1/4}+\rho/\delta^2)+o_n(1)$ by differentiating $d$
+on the larger box at durations bounded below by $\delta/2$.
+First fix $\delta$ and then $\rho$ to make this less than $\eta$,
+also requiring oscillation of $g$ below $\eta$ at scale $\rho$. Thus for a fixed fine enough net and all
+large $n$ these samples satisfy $L_n|_K<g$. Send $\eta\downarrow0$.
+This gives the two compact ceiling limits.
+
+If $A$ is decreasing and closed, apply Lemma~\ref{extract} along a
+subsequence realizing its lower limiting cost $C$, when finite.
+The resulting $e$ lies in $A$. For each finite $S$ and each
+$\eta>0$, \eqref{extractprob} gives $J_S(e|_S+\eta)\le C$. Hence
+$\cI(e)\le C$. For a metric ceiling this also gives the asserted
+minimum, since $\cI(e)\ge J_K(g)$ for every $e|_K\le g$.
+More generally the same argument for a decreasing Borel event puts
+$e$ in its closure, proving the upper bound in \eqref{bounds}.
+
+For the lower bound take $e\in A^\circ\cap\cE$. Some compact $K$
+and $\eta>0$ satisfy $\{f\in X:\|f-e\|_K<2\eta\}\subset A$.
+If $L_n|_K\le e|_K+\eta$, then $\max(L_n,e)$ belongs to this
+neighborhood. Consequently $L_n\in A$ by monotonicity in $X$.
+The ceiling cost is at most $\cI(e)$. This proves the lower bound
+and explains the use of the ambient continuous field space, since
+a pointwise maximum need not be a directed metric.
+\end{proof}
+
+\section{Common sources and a potential on spacetime}\label{sec:potential}
+First we establish \eqref{potential} with $C_0$ in place of the
+numerical constant. Denote the unmultiplied infimum there by $\Psi_B(g)$.
+It is finite. A sufficiently large constant potential on a large box
+works, after smooth extension, since paths leaving the box have
+large kinetic cost and the durations are bounded below. The infimum
+is nonincreasing and convex in the thresholds, because all constraints
+are linear inequalities on integrals along paths. It is continuous
+under constant shifts of $g$. Thus one can impose a strict margin.
+
+\begin{prop}\label{commonreduction}
+For common-source data as in Theorem~\ref{common} the cost is
+$C_0 \Psi_B(g)$.
+\end{prop}
+\begin{proof}
+Take a smooth compactly supported potential $V\ge0$ attaining the
+constraints with strict margin. Write $p=(x_0,s)$ and let
+$H(z)=e_V((x_0,s-\tau),z)$ for $z$ later than $s-\tau$.
+The value function is continuous away from zero duration.
+For example, on compact sets the minimizing paths have bounded
+kinetic energy by straight-line comparison. Rescaling time and
+adding a linear endpoint correction changes the actions uniformly
+by $o(1)$ as endpoints change, by smoothness and boundedness of $V$.
+Also $H(p)\to0$. For small $\tau$ the desired endpoint inequalities
+therefore hold with a margin, uniformly on $B$.
+
+Concatenating a short straight segment of velocity $u$ gives
+\[
+ H(x+u\ell,t+\ell)-H(x,t)\ge
+ -\ell u^2-\int_0^\ell V(x+ur,t+r)\dd r .
+\]
+Convolve on a neighborhood of the relevant rectangle with a smooth
+probability kernel $\varphi$ of small support. Divide by $\ell$ and
+let $\ell\downarrow0$. For $h=H*\varphi$ this gives
+$h_t+u h_x\ge-u^2-V*\varphi$ for all $u$, or
+\begin{equation}\label{HJ}
+ (h_x^2/4-h_t)_+\le V*\varphi .
+\end{equation}
+By \eqref{single}, Jensen's inequality and Lemma~\ref{recover}
+with one rectangle, the probability cost is at most
+$C_0\int V^{5/2}$. In particular $C_0>0$ by applying this bound to
+a nontrivial single-point constraint.
+
+For the converse let $C$ be the compact ceiling cost and take its
+extracted $e$. Use $H(z)=e((x_0,s-\tau),z)$ as in the proof of
+Theorem~\ref{main}. One smoothed $h$ works on
+$[-R,R]\times[s,\max_{q\in B}t_q]$ with
+$h(q)-h(p)\le g(p,q)+\eta$ uniformly on $B$. By
+Lemma~\ref{smooth} the integral of $C_0(h_x^2/4-h_t)_+^{5/2}$ there
+is at most $C$. Put $V_0=(h_x^2/4-h_t)_+$ on the rectangle.
+Completing the square gives, along any $H^1$ path there,
+\[
+ \frac{\rd}{\rd r} h(\gamma(r),r)
+ \ \ge\ -\dot\gamma(r)^2-V_0(\gamma(r),r).
+\]
+Take $R$ so large that paths leaving the rectangle spatially
+already have kinetic cost greater than $\|g\|_\infty+1$.
+Majorize $V_0$ on the rectangle by a smooth nonnegative compactly
+supported potential with arbitrarily small excess in the integral
+of its $5/2$ power. This is possible by continuous extension, a
+cutoff in a shrinking collar and uniform approximation from above.
+The path inequality yields feasibility at $g+\eta$.
+Send $\eta\downarrow0$. The spacetime flip gives the common-target
+case by the landscape symmetries.
+\end{proof}
+
+\begin{cor}[Scalar lower bound for several sources]\label{scalar}
+For any finite family of thresholds,
+\begin{equation}\label{scalarineq}
+ C_0\inf_{V\in C_c^\infty,\ V\ge0,\ e_V|_S\le g}
+                   \int V^{5/2}\le J_S(g).
+\end{equation}
+\end{cor}
+\begin{proof}
+Choose $R$ in \eqref{finite} large enough that paths exiting
+$[-R,R]$ already meet the required kinetic costs. Given any
+admissible list of functions, define
+\[
+ V_0(z)=\max_{i:\ z\in R_i}
+       (h_{i,x}(z)^2/4-h_{i,t}(z))_+
+\]
+with empty maximum zero. By \eqref{sandwich} its cost times $C_0$
+is at most $\cA(h;R)$. It admits smooth nonnegative majorants of
+arbitrarily small excess cost. Indeed extend each term continuously
+to a shrinking collar with a cutoff, take the finite maximum and
+smooth from above as in Proposition~\ref{commonreduction}.
+The path inequality there applies on each rectangle. Take the
+infimum over the functions.
+\end{proof}
+
+We return to equality in \eqref{scalarineq} in
+Section~\ref{sec:ratio}. First we compute the singleton
+normalization $C_0$, which we subsequently denote by $c_*$.
+
+\section{The point optimizer and the constant}\label{sec:fan}
+We now solve the deterministic potential problem for
+$(0,0)\to(0,1)$ with ceiling $-a$, $a>0$. Define $z\in(-1,1)$,
+$r_*$, $r$ and $A$ by
+\begin{equation}\label{fanshape}
+ t=\frac{2+3z-z^3}{4},\qquad
+ r_*=\sqrt{a/8},\quad
+ r(t)=r_*(1-z^2)^{3/2},\quad
+ A(t)=\frac{2a}{3(1-z^2)} .
+\end{equation}
+Consider the potential
+\begin{equation}\label{Vstar}
+ V_*(x,t)=A(t)\left(1-\frac{x^2}{r(t)^2}\right)_+,\quad 0<t<1,
+ \qquad V_*=0\text{ elsewhere}.
+\end{equation}
+Its amplitude diverges integrably at the two ends. Direct
+differentiation gives
+\begin{equation}\label{ODE}
+ r'=-\frac{4r_* z}{\sqrt{1-z^2}},\qquad
+ r''=-A/r,\qquad \int_0^1 A(t)\dd t=a,\qquad
+ r(t)A(t)^{3/2}=\text{constant}.
+\end{equation}
+In particular $r\in H_0^1(0,1)$ and $r'/r=O(1/\min(t,1-t))$.
+
+\begin{prop}\label{optimal}
+The unmultiplied infimum in \eqref{potential} for this pin is
+\begin{equation}\label{cal}
+ \int V_*^{5/2}=\frac{5\pi}{48\sqrt3}\,a^3.
+\end{equation}
+The potential \eqref{Vstar} is optimal in the sense of approximation
+by smooth feasible potentials. Every minimizing sequence converges
+to it in $L^{5/2}$.
+\end{prop}
+\begin{proof}
+For an $H^1$ path $\gamma$ with both endpoints zero, completing
+the square and using \eqref{ODE} gives
+\begin{equation}\label{picone}
+ \int_\alpha^\beta \left(\dot\gamma^2-\frac{A}{r^2}\gamma^2\right)
+ =\int_\alpha^\beta\left(\dot\gamma-\frac{r'}r\gamma\right)^2
+   +\left[\frac{r'}r\gamma^2\right]_\alpha^\beta .
+\end{equation}
+The boundary terms vanish as $\alpha\downarrow0,\ \beta\uparrow1$,
+since $\gamma^2=o(\min(t,1-t))$ at the ends. As
+$V_*\ge A-Ax^2/r^2$, the penalized energy is at least $a$.
+Every path $\gamma_u(t)=u r(t)$, $-1\le u\le1$, realizes equality.
+
+Conversely, any smooth feasible $V$ must satisfy
+$\int_0^1(V-V_*)(u r(t),t)\dd t\ge0$ for all such $u$.
+Integrate against $(1-u^2)^{3/2}\dd u$. By the last identity
+of \eqref{ODE} this gives
+\begin{equation}\label{dualcert}
+ \int_{\R^2} V_*^{3/2}(V-V_*)\ge0 .
+\end{equation}
+H\"older's inequality proves optimality. For a minimizing sequence,
+the norms converge and the pairing with the norming functional
+converges to equality. Uniform convexity of $L^{5/2}$ gives strong
+convergence. Finally
+\[
+ \int V_*^{5/2}
+ =\left(\int_{-1}^1(1-u^2)^{5/2}\dd u\right)
+    r_*(2a/3)^{3/2}\int_0^1 A(t)\dd t
+ =\frac{5\pi}{16}r_*(2a/3)^{3/2}a .
+\]
+For smooth recovery remove the end intervals of length $\eta$
+with a continuous time cutoff, changing all path integrals by at
+most $\int_{\{t<2\eta\}\cup\{t>1-2\eta\}} A(t)\dd t=o(1)$
+inside $(0,1)$. Smooth on a fixed box with uniform error tending
+to zero. Start with depth $a+\delta$ to absorb these errors, then
+let $\delta\downarrow0$. This proves \eqref{cal}.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{common}]
+The cost of this pin is $a^3/12$ by the GUE tail and \eqref{scale}.
+Thus $C_0=4\sqrt3/(5\pi)$ by Propositions~\ref{commonreduction}
+and~\ref{optimal}. Translation and shear remove an arbitrary
+endpoint velocity. Over duration $\tau$, taking $x=\sqrt\tau\,X$,
+$t=\tau T$ and $V=\tau^{-1}V_*(X,T)$ preserves the depth and divides
+the action by $\tau$, as required.
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize,text=navy,line cap=round,line join=round,
+ every node/.style={inner sep=1.6pt},>={Stealth[length=4pt]},
+ guide/.style={draw=slate!56,line width=.38pt},
+ edge/.style={draw=pine,line width=1.35pt},
+ special/.style={draw=rust,line width=1.4pt},
+ dot/.style={draw=white,line width=.6pt,fill=rust}]
+\begin{scope}[x=6.28cm,y=3.27cm]
+\node[font=\small\bfseries] at (.5,1.105) {Optimal paths in spacetime};
+\fill[aqua] plot[variable=\z,domain=-1:1,samples=100]
+ ({(2+3*\z-\z*\z*\z)/4},{.353553*(1-\z*\z)*sqrt(1-\z*\z)})
+ -- plot[variable=\z,domain=1:-1,samples=100]
+ ({(2+3*\z-\z*\z*\z)/4},{-.353553*(1-\z*\z)*sqrt(1-\z*\z)}) --cycle;
+\foreach \v in {-.75,-.5,-.25,0,.25,.5,.75}{
+\draw[pine!48,line width=.52pt] plot[variable=\z,domain=-1:1,samples=80]
+ ({(2+3*\z-\z*\z*\z)/4},{\v*.353553*(1-\z*\z)*sqrt(1-\z*\z)});}
+\foreach \v in {-1,1}{
+\draw[edge] plot[variable=\z,domain=-1:1,samples=100]
+ ({(2+3*\z-\z*\z*\z)/4},{\v*.353553*(1-\z*\z)*sqrt(1-\z*\z)});}
+\draw[guide] (0,-.50)--(0,.89);
+\draw[guide] (1,-.50)--(1,.89);
+\draw[guide,->] (-.025,-.51)--(1.085,-.51) node[right] {$t$};
+\draw[guide,->] (0,.83)--(0,.96) node[above] {$x$};
+\foreach \t/\lbl in {0/0,.5/{1/2},1/1}{\draw[guide] (\t,-.51)--++(0,-.035) node[below] {$\lbl$};}
+\draw[special] plot[variable=\z,domain=-1:-.4,samples=50]
+ ({(2+3*\z-\z*\z*\z)/4},{.353553*(1-\z*\z)*sqrt(1-\z*\z)})
+ --(1,.756086);
+\filldraw[dot] (.216,.272191) circle (2.3pt);
+\filldraw[dot] (1,.756086) circle (2.5pt) node[above=3pt,text=rust] {$y$};
+\filldraw[fill=navy,draw=white] (0,0) circle (2.6pt) node[left=3pt] {$p$};
+\filldraw[fill=navy,draw=white] (1,0) circle (2.6pt) node[right=3pt] {$q$};
+\node[text=rust] at (.50,.637) {Tangent};
+\node[fill=aqua,text=pine] at (.51,0) {$V_*>0$};
+\node[text=pine] at (.69,-.411) {$-r(t)$};
+\draw[slate,thin,->] (.152,.54)--(.209,.306);
+\node[above] at (.152,.54) {Exit};
+\end{scope}
+\begin{scope}[shift={(11.62,0)},x=2.52cm,y=2.79cm]
+\node[font=\small\bfseries] at (0,1.295) {Terminal metric profile};
+\begin{scope}[shift={(0,1)}]
+\foreach \v in {0,-0.5,-1,-1.5}{
+  \draw[guide] (-1.20,\v)--(1.2,\v);
+  \node[left] at (-1.20,\v) {$\v$};}
+\draw[guide] (0,0)--(0,-1.6);
+\draw[guide,->] (-1.2,-1.6)--(1.29,-1.6) node[right] {$y$};
+\foreach \y in {-1,-0.5,0,0.5,1}{
+  \draw[guide] (\y,-1.6)--++(0,-.041) node[below] {$\y$};}
+\draw[navy,dashed,line width=.85pt] plot[domain=-1.2:1.2,samples=100] (\x,{-\x*\x});
+\foreach \v in {-1,1}{
+\draw[edge] plot[variable=\u,domain=0:1.47557,samples=100]
+ ({\v*2*\u*\u*\u/(1+2*\u*\u)},{-.5-(2*\u*\u-1)^2/(2+4*\u*\u)});
+\fill[pine] ({\v*.353553},-.5) circle (1.8pt);}
+\filldraw[fill=navy,draw=white] (0,-1) circle (2.6pt);
+\filldraw[dot] (.756086,-.766667) circle (2.6pt);
+\node[right] at (.72,-.322) {$-y^2$};
+\node[below=3pt,fill=white] at (0,-1) {Pin};
+\node[text=pine] at (-.57,-.93) {$f_1$};
+\draw[rust,thin,->] (.56,-1.15)--(.735,-.825);
+\node[below,text=rust] at (.56,-1.16) {$f_1(y)$};
+\end{scope}
+\end{scope}
+\end{tikzpicture}
+\caption{The unit pin. Left, the shaded region is the support of
+the penalty \eqref{Vstar}. The paths $u r(t)$ all have penalized
+energy one between $p=(0,0)$ and $q=(0,1)$. To reach the displaced
+endpoint $y\simeq0.756$, the red path follows the upper boundary to
+$t=0.216$ and continues on its tangent. Right, the red point marks
+its value on \eqref{profile}. The dashed curve is $-y^2$.}
+\label{fig:pin}
+\end{figure}
+
+\subsection{The one-point Airy profile}
+The same potential determines the least extra ceiling at each spatial
+endpoint compatible with the pin cost. For $y>0$ there is exactly one
+$\theta\in(0,1)$ satisfying
+\[
+ y=r(\theta)+(1-\theta)r'(\theta).
+\]
+The right side decreases from infinity to zero since $r''<0$.
+Follow $r$ until $\theta$, then take its tangent to $(y,1)$.
+By concavity the tangent stays outside the support after exit,
+as shown in Figure~\ref{fig:pin}.
+This curve minimizes the energy to $(y,1)$. Indeed for any position
+$x$ at $\theta$, \eqref{picone} up to $\theta$ and the free kinetic
+bound afterwards give the lower bound
+\[
+ \int_0^\theta A(t)\dd t+\frac{r'(\theta)}{r(\theta)}x^2+
+                  \frac{(y-x)^2}{1-\theta}.
+\]
+The quadratic coefficient is $y/((1-\theta)r(\theta))>0$.
+The minimum occurs at $x=r(\theta)$ and our curve attains it.
+Consequently the terminal metric profile is even, and for $y>0$
+it is $-\int_0^\theta A-r'(\theta)y$. Substituting
+$s^2=a(1-z)/(2(1+z))$, with $z$ corresponding to $\theta$, gives
+\begin{equation}\label{profile}
+ \boxed{\displaystyle
+ |y|=\frac{2s^3}{2s^2+a},\qquad
+ e_{V_*}(0,0\,;y,1)=f_a(y)
+       =-\frac a2-\frac{(2s^2-a)^2}{2(2s^2+a)}.}
+\end{equation}
+At zero the value is $-a$ and $f_a(y)+a\sim3(a|y|/2)^{2/3}$.
+The maxima are at $\pm\sqrt{a/8}$. The scaling $f_a(y)=a f_1(y/\sqrt a)$ follows from
+\eqref{profile}. In stationary coordinates the edge is
+$f_a(y)+y^2=-a^2(s^2+a)/(2s^2+a)^2$.
+
+
+\begin{cor}\label{extra}
+Let $K_0\subset\R$ be compact with $0\in K_0$ and let $g$ be a
+continuous ceiling on the slice $(0,0)\to(y,1)$, $y\in K_0$, with
+$g(0)=-a$. Its cost equals $a^3/12$ if and only if $g\ge f_a$.
+\end{cor}
+\begin{proof}
+If $g\ge f_a$, the smooth truncations of $V_*$ are feasible at
+$g+\eta$ for arbitrarily small $\eta>0$ by the uniform bound on the
+lost path integrals. Use continuity in the ceiling.
+Conversely a sequence of feasible smooth potentials at the pin
+cost must converge to $V_*$ in $L^{5/2}$ by Proposition~\ref{optimal}.
+For a path $\gamma$ to $y$, average the constraint over the paths
+$\gamma(t)+u\delta t(1-t)$ with $u$ uniform on $[-1,1]$.
+At fixed $\delta>0$ their spacetime occupation density belongs to
+$L^{5/3}$ since $\int_0^1[t(1-t)]^{-2/3}\dd t<\infty$.
+Pass to the limit in the potentials by duality. Send $\delta$
+to zero using domination by $A$ for $V_*$ and convergence of the
+kinetic energies. Thus every path has penalized energy at least
+$-g(y)$ under $V_*$, as claimed.
+\end{proof}
+
+This identifies the lowest minimizing ceiling. A conditional
+concentration statement for the random field requires more than
+equality of costs.
+
+\subsection{A conditional result for the metric inside the fan}
+The potential controls some pairs with neither endpoint at the pin.
+Write $p=(0,0)$, $q=(0,1)$, $e_*=e_{V_*}$ and $H_n=\{L_n(p,q)\le-a\}$.
+The function $e_*$ is continuous on $\cD$ by uniform approximation
+of all path integrals with the smooth truncations in the proof of
+Proposition~\ref{optimal}. We use the full spacetime plane, setting
+$V_*=0$ outside the unit time interval.
+
+\begin{prop}\label{forced}
+If $\cI(e)=a^3/12$ and $e(p,q)\le-a$, then $e\ge e_*$ everywhere.
+For each bounded box $D_M$ and $\delta>0$,
+\begin{equation}\label{lowercond}
+ \limsup_{n\to\infty} n^{-2}\log
+ \PP\big(\exists\,p'\prec q'\text{ in }D_M:
+ L_n(p',q')<e_*(p',q')-\delta\mid H_n\big)<0 .
+\end{equation}
+In particular, put $z_u(t)=(u r(t),t)$. Conditionally on $H_n$,
+\begin{equation}\label{segments}
+ \sup_{\substack{-1\le u\le1\\0\le s<t\le1}}
+ \left|L_n(z_u(s),z_u(t))+
+  \int_s^t\big[u^2 r'(v)^2+(1-u^2)A(v)\big]\dd v\right|
+ \ \longrightarrow\ 0
+\end{equation}
+in probability, with exponentially small probability at speed $n^2$
+for each fixed positive error.
+\end{prop}
+\begin{proof}
+Add any pair $(p',q')$ to the pin with threshold $e(p',q')$.
+Its joint cost is at most $a^3/12$. By the scalar lower bound
+in \eqref{scalarineq}, there are smooth
+potentials satisfying both constraints with costs converging to
+$a^3/12$ in the normalization of \eqref{potential}. They converge
+strongly to $V_*$ by Proposition~\ref{optimal}. Average the second
+constraint around any one path, using perturbations
+$u\eta(v-s')(t'-v)$ for $u$ uniform on $[-1,1]$ between its endpoint
+times $s',t'$. The argument of Corollary~\ref{extra} gives
+$e(p',q')\ge e_*(p',q')$. This proves the first assertion.
+
+For pairs in the box with $\Delta t\ge\tau>0$, the event of a weak
+violation by $\delta$ together with $H_n$ is closed and decreasing.
+If its lower limiting cost were $a^3/12$, the extraction argument in
+Theorem~\ref{main} would give a minimizing field in that event,
+contrary to the first assertion. Shorter durations are handled by
+\eqref{lowerbound}, since $e_*\le d$. Choose the tail constant for
+a cost strictly above $a^3/12$ and then $\tau$ small. Dividing by
+$\PP(H_n)$ proves \eqref{lowercond}.
+
+Every $\gamma_u$ realizes the optimum between $p$ and $q$.
+Hence every piece is optimal for its own endpoints, and the three
+$e_*$-lengths split at $s,t$ sum to $-a$. On $H_n$ the three
+$L_n$-increments have sum at most $-a$. Outside the event in
+\eqref{lowercond} each is at least its $e_*$-value minus $\delta$,
+so none can exceed that value by more than $2\delta$. Omit pieces
+of zero duration. This proves \eqref{segments} simultaneously for
+the stated parameters.
+\end{proof}
+
+\begin{cor}[Midpoint plateau]\label{plateau}
+Under $H_n$, in probability,
+\begin{align*}
+ \sup_{|x|\le\sqrt{a/8}}\left|L_n(0,0\,;x,1/2)+a/2\right|&\longrightarrow0,\\
+ \sup_{|x|\le\sqrt{a/8}}\left|L_n(x,1/2\,;0,1)+a/2\right|&\longrightarrow0 .
+\end{align*}
+Indeed the convergence in \eqref{segments} gives both limits with
+exponentially small error probabilities for fixed positive tolerances.
+\end{cor}
+\begin{proof}
+By \eqref{ODE}, $r'^2-A=(rr')'$. Thus the limiting value from
+$(0,0)$ to $(x,t)$ with $|x|\le r(t)$ is
+\[
+ -\int_0^t A(v)\dd v -\frac{r'(t)}{r(t)}x^2 ,
+ \qquad 0<t<1 .
+\]
+At $t=1/2$ we have $r'=0$ and the integral is $a/2$. The
+complementary value follows by subtraction from $-a$.
+\end{proof}
+
+Consequently each midpoint in this interval yields a broken route
+with asymptotically optimal value. The same holds for every path
+in the family in Figure~\ref{fig:pin} at any fixed finite partition.
+These statements concern metric increments. They imply neither
+finite landscape length for the deterministic paths nor a selection
+law for the random geodesic. A related geometric result for exponential
+and Poisson last passage percolation is the nonconcentration of a
+polymer about a prescribed curve under lower-tail conditioning
+\cite[Theorems 1 and 2]{BGS}.
+
+\subsection{Pins with disjoint optimal regions}
+For finitely many pairs $(p_i,q_i)$ of durations $\tau_i$, require
+values at most $d(p_i,q_i)-a_i$ with $a_i>0$. Transport each
+potential \eqref{Vstar} by time scaling, translation and shear to
+its own pair. At time $s_i+\tau_i t$ its support is the interval
+of half-width $\sqrt{\tau_i}\,r_{a_i}(t)$ about the straight segment,
+where $r_{a_i}$ is \eqref{fanshape} for depth $a_i$.
+If these regions have pairwise disjoint interiors, the joint cost is
+\[
+ \sum_i \frac{a_i^3}{12\tau_i}.
+\]
+Indeed the scalar lower bound and the transported
+\eqref{dualcert} require at least this much cost on the disjoint
+regions. Positive association gives the reverse inequality.
+This includes pins in overlapping time intervals.
+
+\section{A long ceiling from one source}\label{sec:long}
+Let $C_L(a)$ be the cost for the common-source slice
+$(0,0)\to(y,1)$ with $|y|\le L/2$ and $g(y)=-y^2-a$.
+This slice of $L_n$ has law
+$\e\mathcal A_2(y/\sqrt\e)-y^2$. We can recover the long-ceiling
+coefficient and the endpoint contribution directly in spacetime.
+
+\begin{prop}\label{long}
+For $a,L>0$,
+\[
+ C_L(a)>\frac{a^3}{12}+\frac{4a^{5/2}}{15\pi}L,\qquad
+ \lim_{L\to\infty}\frac{C_L(a)}L=\frac{4a^{5/2}}{15\pi}.
+\]
+\end{prop}
+\begin{proof}
+For every $|y|\le L/2$ the straight path forces
+$\int_0^1 V(ty,t)\dd t\ge a$. By H\"older,
+\[
+ \int_0^1 t V(ty,t)^{5/2}\dd t\ge
+ a^{5/2}\left(\int_0^1 t^{-2/3}\dd t\right)^{-3/2}
+ =3^{-3/2}a^{5/2}.
+\]
+Integrating in $y$ charges the cone $|x|\le Lt/2$. Outside the
+cone, use the paths $x=Lt/2+u r(t)$ for $0<u<1$ on the right
+and their reflections on the left. The cross term in the kinetic
+energy integrates to zero. Applying \eqref{dualcert} separately on
+each outer half gives at least half of the pin cost on each side.
+Multiplication by $C_0$ proves the non-strict bound.
+
+If equality were approached, uniform convexity as in
+Proposition~\ref{optimal} would force strong $L^{5/2}$ convergence
+on the outer regions to the translated half potentials. On the
+inner cone it would force convergence to $V_c=(a/3)t^{-2/3}$,
+since integrating the straight-line tests gives the supporting
+inequality $\int_{\rm cone} V_c^{3/2}(V-V_c)\ge0$.
+Call the combined limit $W$. Near $t=0$ the outer amplitude
+$A(t)=O(t^{-1/2})$ is strictly smaller than $V_c(t)$.
+Choose $\psi\ge0$ smooth, nonzero and supported on a compact
+subinterval of this region. Take rays
+\[
+ x(t)=(L/2-\eta)t+\delta\psi(t)
+\]
+with $\delta$ small and $\eta>0$ much smaller. Their kinetic excess
+over the straight path to the same endpoint is $\delta^2\int|\psi'|^2$. On a fixed subinterval
+where $\psi$ is strictly positive their potential drops by a fixed
+amount below $V_c$ and elsewhere it is at most $V_c$ for almost all $(t,\eta)$.
+Choose $\delta$ so that the drop exceeds the kinetic excess.
+For almost every sufficiently small $\eta>0$ the limiting potential violates
+the constraint. Averaging over a nonempty interval of such $\eta$
+gives an occupation density in $L^{5/3}$ as before, contradicting
+strong convergence. This proves strictness.
+
+For the upper asymptotic fix $b>a$ and $\delta\in(0,1)$.
+On $\delta\le t\le1$ take the profile proportional to $t^{-2/3}$
+with integral $b$, on the strip $|x|\le Lt/2+\sqrt b$, and zero
+elsewhere. A path with kinetic excess less than $a$ over $y^2$
+stays in the strip since
+$\int_0^1(\dot\gamma-y)^2<a$. All other paths already meet the
+constraint. Smooth majorants of this bounded compactly supported
+potential have arbitrarily small excess cost, by thin enlargement
+of the strip. Dividing by $L$ and letting $L\to\infty$ gives an
+upper limit at most $C_0 b^{5/2}(\int_\delta^1 t^{-2/3}\dd t)^{-3/2}$.
+Send $\delta$ to zero and $b$ to $a$.
+\end{proof}
+
+\section{Reading a local cost from one Airy sheet}\label{sec:sheet}
+A box test observes paths at every time scale and confines them
+spatially. Here we replace it by observations at times zero and one,
+with no spatial confinement of the paths.
+
+For a nonempty list $P=((b_i,c_i))_{i=1}^k$ define
+\begin{align}
+ u_i&=-b_i/2,\qquad a_i=b_i^2/4-c_i,\qquad A=\max_i(a_i)_+,\nonumber\\
+ D_P(v)&=\big[-v^2-\ell_P(v,1)\big]_+
+       =\max_i\big[a_i-(v-u_i)^2\big]_+ . \label{eq:dep}
+\end{align}
+Thus $D_P(v)$ is the deficit below the parabolic value required
+on a unit-time increment of velocity $v$. If $A=0$, the usual
+parabolic upper envelope gives $\kappa(P)=0$. Assume $A>0$.
+Put $E_P=\overline{\{v:D_P(v)>0\}}$, a finite union of closed
+intervals, and $v_-=\min E_P$, $v_+=\max E_P$. On $E_P$ we have
+$\ell_P(v,1)=-v^2-D_P(v)$.
+
+For $L>0$, let $T_n(L,P,\eta)$ be the following event for the
+scaled Airy sheet. We require
+\begin{equation}\label{eq:sheet}
+ L_n(x,0\,;x+v,1)\le -v^2-D_P(v)+\eta
+ \qquad (0\le x\le L,\ v\in E_P).
+\end{equation}
+Write $\underline B_L(P)$ for
+$\lim_{\eta\downarrow0}\liminf_{n\to\infty}
+ -n^{-2}\log\PP(T_n(L,P,\eta))$ and $\overline B_L(P)$ for the
+version with the upper limit. The order of limits is part of
+the definition.
+
+\begin{theorem}[One-sheet test]\label{thm:sheet}
+For every $L>0$,
+\begin{equation}\label{eq:band}
+ \boxed{\displaystyle
+ L\kappa(P)\le\underline B_L(P)\le\overline B_L(P)
+ \le (L+v_+-v_-+\sqrt A)\kappa(P).}
+\end{equation}
+Consequently both costs divided by $L$ converge to $\kappa(P)$
+as $L\to\infty$. This holds also for infinite costs, with the
+usual extended-real convention.
+\end{theorem}
+
+\begin{proof}
+\emph{Lower bound on cost.} Fix an integer $N\ge2$ and work with
+$L_n$ on the square $(0,N)^2$. In each of the $N$ unit time
+slabs impose translated copies of \eqref{eq:sheet} on starting
+intervals $[jL,(j+1)L]$, $0\le j<\lceil N/L\rceil$.
+Also impose $L_n\le d+\eta$ for every pair in the closed square.
+This last event has probability tending to one for fixed $N,\eta$.
+Positive association bounds the joint probability from below by
+\[
+ (1-o(1))\,\PP(T_n(L,P,\eta))^{N\lceil N/L\rceil}.
+\]
+Overlaps between the translates cause no loss in this bound.
+
+Take an arbitrary path confined to the open square. Split it at all
+intermediate integer times. Each full unit step has length at most
+$\ell_P(\Delta x,1)+\eta$, using the sheet test for $v\in E_P$
+and the ordinary envelope for $v\notin E_P$. There are at most
+two remaining pieces, of duration less than one each. For these use
+\[
+ d(p,q)\le\ell_P(q-p)+A\Delta t.
+\]
+The sum of the minima of linear forms is at most the minimum of
+their sums. Thus every such path has length at most
+$\ell_P(q-p)+2A+(N+2)\eta$. Fix $\delta>0$, put $\eta=\delta/4$,
+and take $N$ sufficiently large for the slack to be at most $N\delta$.
+After division of lengths and coordinates by $N$ the internal event
+is $B_{nN}(Q,P,\delta)$ for $Q=(0,1)^2$. We obtain
+\begin{align*}
+ \liminf_{m\to\infty}-m^{-2}\log\PP(B_m(Q,P,\delta))
+ \le\frac{\lceil N/L\rceil}{N}
+       \liminf_{n\to\infty}-n^{-2}\log\PP(T_n(L,P,\delta/4)).
+\end{align*}
+Here $m=nN$ ranges over all sufficiently large real numbers. Send
+$N$ to infinity before $\delta$ to zero. This gives the first bound.
+
+\emph{Upper bound on cost.} Put $\bar v=(v_++v_-)/2$ and
+$w=(v_+-v_-)/2$. For $r>\sqrt A/2$ and $\xi>0$ consider the open
+parallelogram
+\[
+ D=\{(z,t):-\xi<t<1+\xi,\quad
+       -r-w<z-\bar v t<L+r+w\}.
+\]
+For the tested pairs, $x+(v-\bar v)t$ lies between $-w$ and $L+w$ for
+$0\le t\le1$. Every straight segment tested in \eqref{eq:sheet}
+therefore stays at horizontal distance at least $r$ from the
+lateral edges of $D$.
+
+Impose the internal test in $D$ at slack $\eta$, and the ordinary
+upper bound $L_n\le d+\eta$ on a fixed box containing its closure.
+If an optimizing path for one of the sheet pairs exits $D$, let
+$(z,t)$ be its first boundary point. Then $0<t<1$ and
+$|z-x-tv|\ge r$. The two ordinary bounds give
+\[
+ L_n(x,0\,;x+v,1)
+ \le -v^2-\frac{(z-x-tv)^2}{t(1-t)}+2\eta
+ \le -v^2-4r^2+2\eta .
+\]
+For $0<\eta<4r^2-A$ this meets \eqref{eq:sheet}. If the path stays
+inside $D$, the internal test applies. By positive association the
+upper limiting cost is at most $|D|\kappa(P)$ by the upper estimate
+in Lemma~\ref{box}. Here $|D|=(1+2\xi)(L+2r+2w)$. Let $\xi\downarrow0$
+and then $r\downarrow\sqrt A/2$.
+\end{proof}
+
+For the landscape studied here the limits in the definition of
+$\underline B_L$ and $\overline B_L$ agree with the zero-slack
+cost $B_L(P)$ by Theorem~\ref{main} and continuity in the compact
+threshold. In particular a single horizontal plane of depth $a$
+costs $c_*a^{5/2}$ per unit length of the starting interval. The
+ratio to the common-source coefficient of Proposition~\ref{long}
+is $3\sqrt3$.
+
+\subsection{Two competing prescriptions}\label{sec:comparison}
+Recall that $\kappa((b,c))=c_* (b^2/4-c)_+^{5/2}$ with
+$c_*=4\sqrt3/(5\pi)$.
+Here $c_i$ is the time component of a slope. Two simple extensions are
+\begin{equation}\label{eq:models}
+ K_{\max}(P)=c_*\,\|D_P\|_\infty^{5/2},\qquad
+ K_{\rm int}(P)=\frac{15c_*}{16}\int_\R D_P(v)^2\dd v .
+\end{equation}
+These are comparison functions. The second one has no assumed
+probabilistic interpretation. Its purpose is to test what follows
+from the elementary properties of the box cost.
+
+\begin{prop}\label{prop:comparison}
+Both functions in \eqref{eq:models} agree with the singleton cost,
+are convex in the entries of a fixed-length list, and are unchanged
+by repetitions and by a common shear. Each is nondecreasing under
+adjoining slopes, subadditive under union of lists, and multiplied
+by $\lambda^5$ under $(b_i,c_i)\mapsto(\lambda b_i,\lambda^2c_i)$.
+The two functions can nevertheless differ by a factor $k$ on
+$k$ slopes.
+\end{prop}
+\begin{proof}
+For each $v$, $D_P(v)$ is a maximum of affine functions of the
+entries and zero. Both powers are increasing and convex on
+$[0,\infty)$. The maximum over a union proves the two assertions
+about adjoining slopes and taking unions. A shear translates the
+velocity variable, and the dilation takes $D_P(v)$ to
+$\lambda^2 D_P(v/\lambda)$. Finally
+$\int_\R(a-v^2)_+^2\dd v=16 a^{5/2}/15$ for $a>0$. Take $k$
+equal positive depths with disjoint velocity intervals to obtain
+the factor $k$.
+\end{proof}
+
+Consider in particular the symmetric pair
+\begin{equation}\label{eq:two}
+ P_{u,a}=\{(-2u,u^2-a),(2u,u^2-a)\},\qquad
+ z=|u|/\sqrt a,\quad a>0 .
+\end{equation}
+The symmetries extend to entire lists. A shear translates every
+center $u_i$ by the same amount without changing the depths, and
+preserves $\kappa$. For the dilation
+$(x,t)\mapsto(\lambda^2x,\lambda^3t)$, $\lambda>0$, set
+$P_\lambda=((\lambda b_i,\lambda^2c_i))_i$. Then
+\[
+ \kappa(P_\lambda)=\lambda^5\kappa(P).
+\]
+Indeed the test for $P$ on the dilated square with slack
+$\lambda\delta$ pulls back in law to the test for $P_\lambda$
+on $Q$ at slack $\delta$. Lemma~\ref{box} on the dilated square
+gives the upper bound, and the reciprocal dilation gives the
+reverse. The same reasoning applies to shears using invariance
+after subtracting $d$. Thus the unknown normalized cost is a function
+$F(z)=\kappa(P_{u,a})/(c_*a^{5/2})$. It satisfies
+\begin{equation}\label{eq:upperF}
+ 1\le F(z)\le\min\{2,(1+z)^5\}.
+\end{equation}
+The lower bound follows by retaining one plane. The bound by
+two follows by positive association of the two single-plane
+events and the agreement of the iterated box limits for $D=Q$. For the other bound
+put $b=(\sqrt a+|u|)^2$. Then
+$D_{P_{u,a}}(v)\le(b-v^2)_+$ for all $v$, since on the active intervals
+$2|uv|\le2|u|(\sqrt a+|u|)$. An internal ceiling by the single
+plane $(0,-b)$ together with the ordinary parabolic envelope
+therefore enforces the two-plane ceiling with the same slack.
+The latter envelope has limiting cost zero and intersection is
+handled by positive association. This proves \eqref{eq:upperF}.
+
+The normalized $K_{\max}$ equals one. The normalized
+$K_{\rm int}$ equals
+\begin{equation}\label{eq:Fint}
+ 1+\frac{15}{8}\left(w-\frac23 w^3+\frac15 w^5\right),
+ \qquad w=\min(z,1).
+\end{equation}
+Indeed the winning interval on $v\ge0$ is centered at $|u|$,
+so the normalized extra integral is
+$(15/8)\int_0^w(1-t^2)^2\dd t$ after translation and reflection. Figure~\ref{fig:directions} shows
+the tested directions and both normalized functions. For $z\ge1$ these comparison values
+are one and two. Equation~\eqref{eq:band} gives an interval for the
+actual cost based solely on sheet probabilities. When the limiting
+cost at width $L$ is $B_L$, that interval is
+\[
+ \frac{B_L}{L+2|u|+3\sqrt a}\le\kappa(P_{u,a})
+                       \le\frac{B_L}{L}.
+\]
+One must extrapolate the probability at large $n$ before using
+this estimate. It supplies no error estimate in $n$.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize,text=navy,line cap=round,line join=round,
+   every node/.style={inner sep=1.5pt},>={Stealth[length=4pt]},
+   ax/.style={draw=slate!75,line width=.50pt},
+   rule/.style={draw=slate!42,line width=.38pt},
+   focus/.style={draw=pine,line width=1.3pt}]
+\begin{scope}[x=.573cm,y=3.35cm]
+  \node[font=\small\bfseries] at (2,1.31) {Directions on a unit time interval};
+  \fill[slate!7] (-3.2,0) rectangle (7.2,1);
+  \fill[aqua!70] (0,0) -- (4,0) -- (6.5,1) -- (-2.5,1) -- cycle;
+  \draw[ax,dashed] (-3.2,0) -- (-3.2,1.04) (7.2,0) -- (7.2,1.04);
+  \draw[rule] (-3.2,1) -- (7.2,1);
+  \draw[ax,->] (-3.35,0) -- (7.6,0) node[right] {$x$};
+  \draw[slate,dotted] (2,0) -- (2,1);
+  \draw[focus] (0,0)--(4,0);
+  \node[below] at (0,-.050) {$0$};
+  \node[below] at (4,-.050) {$L$};
+  \foreach \sg in {-1,1}{
+    \fill[rust!23] (2,0) -- ({2+.5*\sg},1) -- ({2+2.5*\sg},1) -- cycle;
+    \draw[rust,line width=.95pt] (2,0) -- ({2+1.5*\sg},1);
+    \draw[rust,line width=1.7pt] ({2+.5*\sg},1) -- ({2+2.5*\sg},1);
+    \fill[rust] ({2+1.5*\sg},1) circle (1.6pt);}
+  \node[above,text=rust] at (.17,1.02) {$x_0-u$};
+  \node[above,text=rust] at (3.83,1.02) {$x_0+u$};
+  \node[text=slate] at (-2.24,.88) {$t=1$};
+  \node[text=slate] at (-2.24,.12) {$t=0$};
+  \fill[pine] (2,0) circle (2.25pt);
+  \node[below] at (2,-.050) {$x_0$};
+  \draw[ax,<->] (-2.49,1.095)--(-3.21,1.095);
+  \node[above] at (-2.85,1.095) {$r$};
+\end{scope}
+\begin{scope}[shift={(7.54cm,0)},x=3.79cm,y=3.35cm]
+  \node[font=\small\bfseries] at (.75,1.31) {Two possible costs};
+  \foreach \v/\lab in {0/1,.5/1.5,1/2}{
+   \draw[rule] (0,\v)--(1.50,\v);
+   \node[left] at (-.027,\v) {$\lab$};}
+  \draw[ax,->] (0,-.035)--(0,1.14);
+  \foreach \v in {0,0.5,1,1.5}{
+    \draw[ax] (\v,0)--++(0,-.05) node[below] {$\v$};}
+  \draw[rule,dashed] (1,0)--(1,1);
+  \draw[focus] plot[domain=0:1,samples=75,variable=\z]
+    (\z,{1.875*(\z-2*\z*\z*\z/3+\z*\z*\z*\z*\z/5)}) --(1.5,1);
+  \node[text=pine,below] at (1.22,.965) {$K_{\rm int}$};
+  \draw[rust,dashed,line width=1.2pt] (0,0)--(1.5,0);
+  \node[text=rust,above] at (1.20,.025) {$K_{\max}$};
+  \node at (.69,.36) {$z=|u|/\sqrt a$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left, $a=1$, $u=3/2$, $L=4$. The two red intervals are
+the terminal positions tested from $x_0=2$. Every starting position
+in $[0,L]$ is tested. The side margin $r>1/2$ makes an exit too
+expensive in kinetic energy. Right, the functions in
+\eqref{eq:models} divided by $c_*a^{5/2}$. Both agree with the
+single-slope normalization. Neither curve is an estimate from data.}
+\label{fig:directions}
+\end{figure}
+\FloatBarrier
+
+\section{One scalar potential for finite metric ceilings}\label{sec:ratio}
+Let $P_S(g)$ denote the normalized scalar cost for arbitrary finite
+metric data, even when the sources differ. It is given by
+\[
+ P_S(g)=c_*\inf\left\{\int_{\R^2}V^{5/2}\dd x\dd t:
+ V\in C_c^\infty(\R^2),\ V\ge0,\quad e_V|_S\le g\right\}.
+\]
+The same letter $P$ without a subscript always denotes a list of
+slopes. Define
+\begin{equation}\label{eq:ratios}
+ R_{\rm loc}=\sup_{P:\, A>0}\frac{\kappa(P)}{c_*A^{5/2}},
+ \qquad
+ R_{\rm met}=\sup_{S,g:\,P_S(g)>0}\frac{J_S(g)}{P_S(g)} .
+\end{equation}
+Let $R_{\rm sheet}$ be the second supremum restricted to finite
+sets of pairs from time zero to time one. Ratios may be infinite.
+
+\begin{theorem}[Local and global comparison]\label{thm:ratio}
+In the setting of the metric variational formula,
+\begin{equation}\label{eq:ridentity}
+ \boxed{\displaystyle R_{\rm loc}=R_{\rm sheet}=R_{\rm met}.}
+\end{equation}
+In particular, equality in the scalar lower bound for all finite
+data is equivalent to $\kappa(P)=c_* A^{5/2}$ for every finite list.
+If any list costs strictly more than the most expensive plane
+in it, equality fails for some finite set of pairs on a single
+Airy sheet.
+\end{theorem}
+\begin{proof}
+First, suppose $R_{\rm loc}<\infty$. Let $V$ be a feasible smooth
+potential for $S=\{(p_i,q_i)\}_{i=1}^k$. Use the value functions
+$H_i(z)=e_V((x_i,s_i-\tau),z)$ for $p_i=(x_i,s_i)$ and convolve
+with a common probability kernel $\varphi$ of sufficiently small
+radius. Call the results $h_i$. Uniformly over this finite family,
+\[
+ h_i(q_i)-h_i(p_i)\le g_i+\eta,\qquad
+ (h_{i,x}^2/4-h_{i,t})_+\le V*\varphi.
+\]
+The first inequality follows by continuity as $\tau$ and then the
+support radius tend to zero. The second follows from appending
+straight segments of every velocity to the defining paths, as in
+\eqref{HJ}. At each spacetime point the cost of the active list of
+gradients is therefore at most
+$R_{\rm loc}c_*(V*\varphi)^{5/2}$. Integrate, apply Jensen, use
+\eqref{finite} and let $\eta\downarrow0$. Taking the infimum over
+$V$ gives $R_{\rm met}\le R_{\rm loc}$. If $R_{\rm loc}=\infty$
+this inequality is automatic. Clearly $R_{\rm sheet}\le R_{\rm met}$.
+
+To prove the opposite inequality, take any list with $A>0$.
+For $L>0$ consider the compact sheet constraints \eqref{eq:sheet}
+at zero slack. By \eqref{ceiling} and continuity under constant
+threshold shifts, their cost $B_L$ equals both costs in
+Theorem~\ref{thm:sheet}. Thus $B_L\ge L\kappa(P)$.
+We claim that every finite subset $S$ of these constraints has
+\begin{equation}\label{eq:strip}
+ P_S(g)\le c_* A^{5/2}(L+v_+-v_-+\sqrt A).
+\end{equation}
+Use the parallelogram from the proof of Theorem~\ref{thm:sheet}
+with time restricted to $[0,1]$. Take the potential equal to $A$
+on its closure and zero outside. A path staying inside pays at
+least $v^2+A$. A path exiting the parallelogram already spends
+at least $v^2+4r^2$ in kinetic energy, by Cauchy--Schwarz on each
+side of the exit. These costs meet every constraint. Smooth
+majorants with shrinking collars and $r\downarrow\sqrt A/2$
+give \eqref{eq:strip}.
+
+If $R_{\rm sheet}<\infty$, take the supremum over finite subsets
+in \eqref{ceiling}, using \eqref{eq:strip}. We obtain
+\[
+ L\kappa(P)\le R_{\rm sheet}\, c_* A^{5/2}
+                           (L+v_+-v_-+\sqrt A).
+\]
+To justify the comparison for a subset of zero scalar cost, we
+show that each of its thresholds dominates $d$. For one pair
+at times $s<t$, perturb the straight path by
+$u\delta(r-s)(t-r)$ at time $r$, where $u$ is uniform on $[-1,1]$.
+The mean kinetic excess is $O(\delta^2)$, and for each fixed
+$\delta>0$ the occupation density belongs to $L^{5/3}$ since
+$\int_s^t[(r-s)(t-r)]^{-2/3}\dd r<\infty$. Averaging the path
+constraint and using H\"older, the potential contribution vanishes
+as $\|V\|_{5/2}\to0$. Let $\delta\downarrow0$. This gives
+$g\ge d$, hence $J_S(g)=0$ by the typical upper envelope and
+continuity in constant shifts.
+
+Now divide the comparison by $L$ and let $L\to\infty$.
+This proves $R_{\rm loc}\le R_{\rm sheet}$, with the infinite
+case immediate. The scalar lower bound and the singleton formula
+show that each supremum is at least one, proving the equivalence.
+\end{proof}
+
+For example, if an equal-depth two-plane test has $F(z)>1$, it
+suffices to take $L>(2|u|+3\sqrt a)/(F(z)-1)$ for the above argument
+to yield a finite witness. The bound concerns the required span
+of the starting points. It gives no bound on their number.
+
+\subsection{A single family of constant ceilings}\label{sec:uniform}
+The supremum over lists in \eqref{eq:ratios} can itself be removed
+from the test. For $L\ge1$ require
+\begin{equation}\label{eq:uniform}
+ L_n(x,0\,;x+v,1)+v^2\le -1
+ \quad\text{for }0\le x\le L,\quad |v|\le\sqrt L .
+\end{equation}
+Write $U_L$ for the limiting cost at speed $n^2$ and $P_L^{\rm unif}$
+for the scalar infimum, including the factor $c_*$, with all of
+\eqref{eq:uniform} imposed on $e_V$. These are compact constraints
+for every fixed $L$.
+
+Equivalently, define the centered Airy sheet by
+$\mathcal S(X,Y)=\cL(X,0\,;Y,1)+(Y-X)^2$. With $h=n^{2/3}$,
+landscape scaling gives
+\[
+ U_L=\lim_{h\to\infty}-h^{-3}\log\PP\left(
+ \sup_{\substack{0\le X\le L\sqrt h\\|Y-X|\le\sqrt{Lh}}}
+ \mathcal S(X,Y)\le-h\right).
+\]
+The order of limits matters. We do not assert uniformity in $L$
+as $h$ grows.
+
+\begin{cor}[Uniform depression of the centered sheet]\label{cor:uniform}
+In the setting of Theorem~\ref{thm:ratio},
+\begin{equation}\label{eq:uniformlimit}
+ \lim_{L\to\infty}\frac{P_L^{\rm unif}}{c_*L}=1,
+ \qquad
+ \boxed{\displaystyle\lim_{L\to\infty}\frac{U_L}{c_*L}
+                 =R_{\rm met}.}
+\end{equation}
+Hence the scalar formula holds for every finite metric ceiling if
+and only if $U_L=c_*L+o(L)$. The width $\sqrt L$ may be replaced
+throughout by any $W_L\to\infty$ with $W_L/L\to0$.
+\end{cor}
+\begin{proof}
+Take $W_L$ as in the statement. For a feasible potential, testing
+the vertical path from $x$ gives $\int_0^1 V(x,t)\dd t\ge1$.
+Jensen's inequality followed by integration over $x$ gives
+$P_L^{\rm unif}\ge c_*L$. Conversely put a unit potential on
+$[-W_L-r,L+W_L+r]\times[0,1]$ with $r>1/2$. Any path exiting
+spatially has kinetic excess at least $4r^2$ over $v^2$.
+Smooth approximation from above and $r\downarrow1/2$ give
+\[
+ P_L^{\rm unif}\le c_*(L+2W_L+1).
+\]
+When $R_{\rm met}$ is finite, apply its defining inequality to
+each finite subset of \eqref{eq:uniform}. Its scalar cost is at
+most $P_L^{\rm unif}$. By \eqref{ceiling},
+$U_L\le R_{\rm met} P_L^{\rm unif}$, giving the upper limit.
+
+For the lower limit, dilate an arbitrary list of positive maximum
+depth by $\lambda=A^{-1/2}$. Its new maximum depth is one and
+its cost divided by $c_*$ is its original ratio in \eqref{eq:ratios}.
+For each such normalized list $P$, eventually $[-W_L,W_L]$
+contains $E_P$. Since $D_P\le1$, the uniform ceiling implies the
+test \eqref{eq:sheet} at zero slack. Thus $U_L\ge L\kappa(P)$
+by Theorem~\ref{thm:sheet}. Take the lower limit and then the
+supremum over lists, using \eqref{eq:ridentity}. This also proves
+divergence when $R_{\rm met}=\infty$.
+\end{proof}
+
+There is a useful simplification even at a fixed number of slopes.
+For fixed centers $u_i$ and maximum depth $A$, replace each $a_i$
+by $A$. This lowers each affine ceiling, so it can only increase
+the ratio in \eqref{eq:ratios}. After dilation it suffices to test
+lists of unit depth. In particular $F\equiv1$ would settle every
+two-slope list, including pairs of unequal depths. A separate
+argument would still be needed for larger lists.
+
+We now pass from finite ceilings to the rate of a prescribed
+metric. The same ratios will reappear in Section~\ref{sec:scalar-domain},
+where we distinguish finiteness of the rate from its exact value.
+
+\section{The finite-rate domain from short increments}\label{sec:domain}
+We work with the variational functional
+$\cI(e)=\sup_{S\subset\cD\ {\rm finite}}J_S(e|_S)$ of
+Section~\ref{sec:rate}. The argument in this section is deterministic.
+It uses \eqref{finite} and the structural properties of $\kappa$
+from Sections~\ref{sec:cell} and~\ref{sec:fan}, independently of
+the probabilistic bounds in \eqref{bounds}. No explicit formula for
+the joint cost is needed.
+
+\subsection{The criterion}
+Let $e\in\cE$. Only the reverse triangle inequality is required.
+In particular, the criterion applies without exact metric composition.
+Put
+\[
+ f=e\wedge d,\qquad \Delta=d-f=(d-e)_+,\qquad w_v=(v,1).
+\]
+The minimum of two such metrics belongs to $\cE$. At $z=(x,t)$ define the average
+loss per unit time over a straight segment of velocity $v$ by
+\begin{equation}\label{eq:short}
+ B^e_h(z,v)=\frac{\Delta(z,z+hw_v)}h
+ =\left[-v^2-\frac{e(z,z+hw_v)}h\right]_+,\qquad h>0 .
+\end{equation}
+Our first test is
+\begin{equation}\label{eq:dyadic}
+ \sup_{n\ge0}\int_{\R^2} B^e_{2^{-n}}(z,v)^{5/2}\dd z<\infty
+ \quad\text{for each }v\in\Q .
+\end{equation}
+The bound may depend on $v$. Under \eqref{eq:dyadic}, for almost every
+$z$ the following limit exists simultaneously for all rational velocities.
+\begin{equation}\label{eq:defG}
+ G_e(z,v)=\lim_{h\downarrow0} B^e_h(z,v).
+\end{equation}
+These values determine a unique continuous extension in $v$ for which $v^2+G_e(z,v)$
+is convex. We prove these assertions in Section~\ref{sec:trace}.
+
+Recall the profile $D_P$ of a list $P$ from \eqref{eq:dep}.
+Set $D_\varnothing=0$ and abbreviate $D_{\{\alpha\}}$ to $D_\alpha$.
+For a single plane of gradient $\alpha=(b,c)$,
+\[
+ D_\alpha(v)=(-v^2-bv-c)_+
+    =\big[b^2/4-c-(v+b/2)^2\big]_+ .
+\]
+For a nonempty list, $D_P=\max_{\alpha\in P} D_\alpha$.
+We extend the box cost \eqref{cell} from these finite maxima to
+general velocity profiles. For $G\ge0$ with $v^2+G(v)$ finite and convex define
+\begin{equation}\label{eq:ext}
+ \cK(G)=\sup\{\kappa(P): P\text{ finite},\ D_P(v)\le G(v)\text{ for every }v\}.
+\end{equation}
+Thus one fits simultaneous affine constraints under the observed profile of losses.
+Both the slopes and the test velocities in \eqref{eq:ext} can be restricted to rationals.
+
+For example, a plane with $b=-2u$ and $c=u^2-a$, $a>0$, asks for a loss of
+depth $a$ at velocity $u$. Its demand drops to zero at $u\pm\sqrt a$.
+Two such planes with widely separated centers ask for losses on disjoint
+velocity intervals at the same spacetime point. Formula~\eqref{eq:ext} uses
+the joint box cost even in that case.
+
+\begin{theorem}[Intrinsic domain and value]\label{thm:domain}
+A metric $e\in\cE$ has finite
+rate if and only if \eqref{eq:dyadic} holds and
+\begin{equation}\label{eq:local-integrability}
+ \int_{\R^2}\cK(G_e(z,\cdot))\dd z<\infty .
+\end{equation}
+Whenever \eqref{eq:dyadic} holds, including when the integral diverges,
+\begin{equation}\label{eq:answer}
+ \boxed{\displaystyle\cI(e)=\int_{\R^2}\cK(G_e(z,\cdot))\dd z.}
+\end{equation}
+In particular $\cI(e)=\cI(e\wedge d)$. If the rate is finite, then for every
+$h>0$ and $v\in\R$,
+\begin{equation}\label{eq:trace}
+ B^e_h(z,v)\le \frac1h\int_0^h G_e(z+rw_v,v)\dd r
+ \quad\text{for a.e. }z .
+\end{equation}
+\end{theorem}
+
+\noindent
+The two conditions play different roles. Condition \eqref{eq:dyadic} excludes singular losses
+that infinitesimal derivatives could miss. Condition \eqref{eq:local-integrability} accounts for all directions
+at the same spacetime point. A single pair below the parabola has a positive cost,
+but a metric above the parabola everywhere has zero cost. For example $e=0$
+has zero rate. Restricting to metrics below $d$ would omit this example.
+Section~\ref{sec:sources} gives a version using just the original finite-list
+function $\kappa$.
+
+For the proof, write $P_h(z)=(\nabla h_i(z))_{i:z\in R_i}$ for
+the active list in \eqref{finite}. Recall that $\kappa$ is jointly
+convex and continuous on lists of fixed length, nondecreasing under
+adjoining entries, unchanged by repetitions and subadditive under
+union. In particular, adjoining an inactive gradient $c\ge b^2/4$
+is free by \eqref{single}. We use the normalization $C_0=c_*$
+from Section~\ref{sec:fan}. The proof works for any positive finite $C_0$.
+
+\subsection{Velocity profiles and their costs}\label{sec:profiles}
+Let $\cF$ be the class of finite nonnegative functions $G$ on $\R$ for which
+$H_G(v)=v^2+G(v)$ is convex. Such functions are continuous. In particular
+$H_{D_P}$ is the maximum of $v^2$ and the finitely many affine functions
+$-bv-c$.
+\begin{lemma}\label{lem:profiles}
+On $\cF$, $\cK$ is increasing, convex, and lower semicontinuous for locally
+uniform convergence. Moreover
+\[
+ \cK(D_P)=\kappa(P),\qquad
+ \cK(G)\ge c_*\|G\|_\infty^{5/2}.
+\]
+\end{lemma}
+\begin{proof}
+Put $C=\{(b,c): c\ge b^2/4\}$. We first show that $D_Q\le D_P$ implies
+$\kappa(Q)\le\kappa(P)$. For each $(b,c)\in Q$ the affine function $-bv-c$
+lies below $H_{D_P}$. Equivalently $(b,c)$ belongs to the closed convex hull
+of $C\cup P$. To see the reverse implication in this equivalence by separation,
+a nonzero linear functional bounded below on $C$ must have strictly positive
+time coefficient. Normalize it to $(v,1)$ and use
+$\inf_C(bv+c)=-v^2$. This gives exactly the required separating tests.
+Approximate each entry of $Q$ by a convex combination of points of $C\cup P$.
+By joint convexity the cost of these combinations is at most the average cost
+of the lists obtained by choosing one point for each entry, with product
+weights. Each such list costs at most $\kappa(P)$ by the inactive and repetition
+rules. Pass to the limit. This proves the first identity.
+
+A supporting line of $H_G$ at $v_0$ gives a singleton with
+$D_\alpha\le G$ and $D_\alpha(v_0)=G(v_0)$. Equation~\eqref{single} gives
+the lower bound. For convexity let $G=\theta G_1+(1-\theta)G_2$ with $0<\theta<1$.
+Every affine minorant $l$ of $H_G$ is a combination $\theta l_1+(1-\theta)l_2$
+of corresponding minorants of $H_{G_i}$. Indeed minimize $H_G-l$ at $v_0$,
+which is possible by quadratic growth from below. The slope of $l$ lies in
+$\theta\partial H_{G_1}(v_0)+(1-\theta)\partial H_{G_2}(v_0)$ by the left
+and right derivative formulas. Take the two supporting lines with these slopes
+and lower both by the minimum gap. Apply this construction to each entry of
+a feasible list in \eqref{eq:ext} and use joint convexity.
+
+For lower semicontinuity, given $D_P\le G$ increase all $c$'s by $\eta>0$.
+The resulting profile is $(D_P-\eta)_+$. It fits below every sufficiently
+close profile on the compact support of $D_P$. Off that support it vanishes.
+Let $\eta\downarrow0$ and use continuity on finite lists. The same argument,
+allowing small rational perturbations after increasing $c$, gives the rational
+version of \eqref{eq:ext}. One may work on a common compact interval containing
+the supports of all these perturbations. Monotonicity follows from the definition.
+\end{proof}
+
+We will use Jensen's inequality for averages of profiles with integrable
+supremum. One justification is to extend $\cK$ by $+\infty$ off the closed
+convex set $\cF$ in $C(\R)$ with the topology of locally uniform convergence.
+The epigraph is closed and convex. Separating affine functionals, which use
+only a compact interval, give Jensen's inequality by integration. Equivalently
+one can take the barycenter of the graph in the epigraph when the average
+cost is finite. Measurability follows from the rational form of \eqref{eq:ext}.
+
+\subsection{Directional derivatives and singular losses}\label{sec:trace}
+\begin{lemma}\label{lem:deriv}
+Suppose \eqref{eq:dyadic} holds. For each rational $v$, $B^e_h(\cdot,v)$ converges
+almost everywhere and in $L^{5/2}(\R^2)$ as $h\downarrow0$. Its limit satisfies
+\eqref{eq:trace} for this $v$. The simultaneous rational limits give the extension
+$G_e(z,\cdot)\in\cF$ used in Theorem~\ref{thm:domain}.
+\end{lemma}
+\begin{proof}
+Fix $v$. Along each line $(a+vt,t)$, put
+$D(s,t)=\Delta((a+vs,s),(a+vt,t))$. The parabolic metric is additive on the
+line, and $f$ is superadditive. Hence $D$ is continuous for $s<t$ and
+\begin{equation}\label{eq:sub}
+ 0\le D(s,t)\le D(s,u)+D(u,t),\qquad s<u<t.
+\end{equation}
+Take a weakly convergent subsequence of $B^e_{2^{-n}}(\cdot,v)$ in $L^{5/2}$
+with limit $g\ge0$. For any fixed positive dyadic $h$, partition into
+$m=h2^n$ equal pieces. By \eqref{eq:sub},
+\[
+ B^e_h(z,v)\le m^{-1}\sum_{j=0}^{m-1}B^e_{2^{-n}}(z+j2^{-n}w_v,v).
+\]
+Test against a nonnegative smooth compactly supported function. Its translated
+Riemann averages converge strongly in $L^{5/3}$, so
+$B^e_h(z,v)\le h^{-1}\int_0^h g(z+rw_v)\dd r$ almost everywhere.
+By Fubini, on almost every parallel line the bound holds for almost every
+start and all dyadic durations. Continuity of $D$ and of the indefinite
+integral of $g$ gives it for every $s<t$ on such a line.
+
+Write $g_a(t)=g(a+vt,t)$ on one good line. For rational $b$ set
+$F_b(t)=D(b,t)$ on $t>b$. By \eqref{eq:sub},
+$F_b(t)-\int_b^t g_a$ is nonincreasing. Thus $F_b$ has a derivative almost
+everywhere and any singular part of its derivative is nonpositive. Put
+\[
+ m_a(s)=\max\{0,\sup_{b\in\Q,\ b<s}F_b'(s)\}.
+\]
+Then $0\le m_a\le g_a$ almost everywhere. The inequality
+$F_b(t)-F_b(s)\le D(s,t)$ gives
+$\liminf_{h\downarrow0}D(s,s+h)/h\ge m_a(s)$ almost everywhere.
+In the other direction,
+\[
+ F_b(t)-F_b(s)\le\int_s^t m_a(r)\dd r .
+\]
+Let rational $b\uparrow s$. We have $D(b,s)\le\int_b^s g_a\to0$, whence
+$D(s,t)\le\int_s^t m_a$. Lebesgue differentiation proves the limit and
+\eqref{eq:trace}. Strong convergence follows as well. Writing $G$ for the limit
+and $A_hG$ for its line average, we have $0\le B^e_h\le A_hG$,
+$A_hG\to G$ in $L^{5/2}$ and $\liminf\int (B^e_h)^{5/2}\ge\int G^{5/2}$.
+Use $(a-b)^{5/2}\le a^{5/2}-b^{5/2}$ for $a\ge b\ge0$.
+
+Finally, for rational $v_1,v_2$ and $0<\theta<1$ rational let
+$v=\theta v_1+(1-\theta)v_2$. The reverse triangle inequality for $f$ gives
+\begin{align*}
+ v^2+B^e_h(z,v)
+ &\le\theta\big(v_1^2+B^e_{\theta h}(z,v_1)\big)\\
+ &\quad+(1-\theta)\big(v_2^2+B^e_{(1-\theta)h}(z+\theta h w_{v_1},v_2)\big).
+\end{align*}
+Pass to the limit in local $L^{5/2}$, using continuity of translations.
+All rational convexity inequalities hold off a single null set. A finite
+convex function on the rationals bounded below by $v^2$ extends uniquely
+by continuity, since the secant slopes are bounded on each compact interval
+by using two outer rational points.
+\end{proof}
+
+\subsection{From finite tests to a single field of losses}\label{sec:necessity}
+We prove the necessity of \eqref{eq:dyadic} and \eqref{eq:local-integrability}
+and the lower bound in \eqref{eq:answer}. The difficulty is that \eqref{finite} permits a different
+function for each tested pair, with no uniform regularity. We use a thin family
+of paths with fixed endpoints to pass to weak limits.
+
+Assume $\cI(e)=C<\infty$. Enumerate the pairs $(p,q)\in\cD$ with
+$p,q\in\Q^2$ and let $S_n$ consist of the first $n$. Take $R_n\to\infty$ large enough
+to enclose their endpoints, and choose admissible functions for $S_n$ in
+\eqref{finite} with total cost at most $C+1/n$. Denote their active list by
+$P_n(z)$ and set
+\[
+ G_n(z,v)=D_{P_n(z)}(v),\qquad A_n(z)=\sup_v G_n(z,v).
+\]
+Outside the rectangles both vanish. Lemma~\ref{lem:profiles} gives
+\begin{equation}\label{eq:compact}
+ c_*\int A_n^{5/2}\le\int\cK(G_n(z,\cdot))\dd z\le C+1/n.
+\end{equation}
+By weak compactness in $L^{5/2}$ and a diagonal subsequence,
+$A_n\rightharpoonup A$ and $G_n(\cdot,v)\rightharpoonup G(\cdot,v)$ for all
+rational $v$. In particular $0\le G(\cdot,v)\le A$.
+
+\subsubsection*{Retaining the joint cost}
+Use Mazur's lemma on the first $m$ rational velocities and the amplitude,
+taking a common convex combination of terms with $n\ge m$ within $2^{-m}$
+of their weak limits in each of these norms. The resulting profiles and averaged
+amplitudes converge almost everywhere on every rational velocity and in the
+amplitude coordinate. The estimate
+\begin{equation}\label{eq:lip}
+ |G_n(z,u)-G_n(z,v)|\le 2\sqrt{A_n(z)}\,|u-v|
+\end{equation}
+holds because every cap of height at most $A_n$ has this Lipschitz bound.
+By concavity of the square root the combinations satisfy it with their averaged
+amplitudes. Hence at almost every $z$ convergence extends locally uniformly in
+$v$, giving $G(z,\cdot)\in\cF$ bounded by $A(z)$. Convexity, lower
+semicontinuity and Fatou's lemma yield
+\begin{equation}\label{eq:weakcost}
+ \int\cK(G(z,\cdot))\dd z\le C .
+\end{equation}
+
+\subsubsection*{Keeping the endpoint constraints}
+Fix $z\in\Q^2$, $v\in\Q$ and $h\in\Q$ with $h>0$.
+Eventually $(z,z+hw_v)$ is tested. Write $z=(x,t)$ and take $0<\eta\le1$.
+For $\xi$ uniform on $[-1,1]$ consider the paths in Figure~\ref{fig:paths},
+\[
+ \gamma_\xi(r)=x+vr+\eta\xi\,m(r),\qquad
+ m(r)=\min(r,h-r),\quad 0\le r\le h .
+\]
+For large $n$ they stay in the rectangle of the tested pair. If $h_i$ is
+its assigned function, then along each path at speed $u=\dot\gamma_\xi(r)$
+\[
+ \frac{\mathrm d}{\mathrm dr}h_i(\gamma_\xi(r),t+r)
+ \ge -u^2-G_n((\gamma_\xi(r),t+r),u).
+\]
+Integrate and use the endpoint inequality. The kinetic excess over $hv^2$
+is $\eta^2\xi^2h$. By \eqref{eq:lip}, $G_n(\cdot,u)\le
+G_n(\cdot,v)+\eta(1+A_n)$ on the path. Taking the positive part and
+averaging over $\xi$ gives
+\begin{equation}\label{eq:thin}
+ hB^e_h(z,v)\le h(\eta^2+\eta)+
+ \int_{\R^2} k_{\eta,z}(y,s)
+ \big(G_n((y,s),v)+\eta A_n(y,s)\big)\dd y\dd s ,
+\end{equation}
+where, for $0<r<h$,
+\[
+ k_{\eta,z}(y,t+r)=\frac{\1_{\{|y-x-vr|\le\eta m(r)\}}}{2\eta m(r)}
+\]
+and the kernel vanishes outside these times.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,font=\small]
+\fill[aqua] (0,0)--(4,1.82)--(8,1.74)--(4,-.08)--cycle;
+\foreach \a in {.15,.39,1.35,1.59}{\draw[pine!50!white,line width=.52pt] (0,0)--(4,\a)--(8,1.74);}
+\draw[pine,line width=.95pt] (0,0)--(4,1.82)--(8,1.74)--(4,-.08)--cycle;
+\draw[navy,densely dashed,thick] (0,0)--(8,1.74);
+\draw[rust,line width=1.12pt] (0,0)--(4,1.35)--(8,1.74);
+\draw[rust,<->] (2,-.04)--(2,.91);
+\node[anchor=north,text=rust] at (2,-.12) {$2\eta m(r)$};
+\fill[navy] (0,0) circle(1.7pt) node[left] {$z$};
+\fill[navy] (8,1.74) circle(1.7pt) node[right] {$z+h w_v$};
+\node[anchor=north west,text=slate] at (4.45,-.06) {\footnotesize time increases to the right};
+\end{tikzpicture}
+\caption{Averaging over paths with fixed endpoints. The dashed straight
+segment has zero area. The shaded family has occupation density
+$k_{\eta,z}\in L^{5/3}$, while each path changes speed by at most
+$\eta$ relative to the straight segment. The red path shows one choice of $\xi$.}
+\label{fig:paths}
+\end{figure}
+In fact $\int k_{\eta,z}^{5/3}=\int_0^h (2\eta m(r))^{-2/3}\dd r<\infty$.
+We can now pass to the weak limits in \eqref{eq:thin}. For fixed $\eta,h,v$,
+the resulting right side is continuous in $z$ by continuity of translations
+in $L^{5/3}$. Thus the bound holds for every $z$. As $\eta\downarrow0$ the
+averaging operator applied to $G(\cdot,v)$ converges in $L^{5/2}(\dd z)$ to
+$\int_0^h G(z+rw_v,v)\dd r$. Indeed it is an integral of translates by
+$rw_v+(\eta\xi m(r),0)$, and translations are strongly continuous. The term
+with $\eta A$ has norm at most $\eta h\|A\|_{5/2}$. Consequently
+\[
+ B^e_h(z,v)\le h^{-1}\int_0^h G(z+rw_v,v)\dd r\quad\text{a.e.}
+\]
+for each positive rational $h$ and rational $v$. Jensen gives \eqref{eq:dyadic}.
+Let $h$ decrease to zero through dyadics. By Lemma~\ref{lem:deriv},
+$G_e(z,v)\le G(z,v)$ simultaneously on rational velocities almost everywhere,
+and hence on all velocities by continuity. Equation~\eqref{eq:weakcost} proves
+$\int\cK(G_e)\le C$.
+
+\FloatBarrier
+\subsection{Recovery from the local profile}\label{sec:recovery}
+Assume \eqref{eq:dyadic} and write $M(z)=\sup_v G_e(z,v)$. If the right side of
+\eqref{eq:answer} is finite, $M\in L^{5/2}$ by Lemma~\ref{lem:profiles}. For any
+fixed real velocity and positive duration, \eqref{eq:trace} follows from the
+rational-velocity inequality by approximation. The line averages converge
+in $L^{5/2}(\dd z)$ by dominated convergence in velocity and continuity of
+translations. On the left use continuity of $e$. We next use two mollifications
+to handle possible exceptional starting points.
+
+Let $\varphi_\e$ be a smooth nonnegative compactly supported probability
+kernel of radius $\e$ on spacetime. Translate both endpoints together,
+\[
+ f^{\e}(p,q)=\int f(p-u,q-u)\varphi_\e(u)\dd u .
+\]
+This retains superadditivity and $f^{\e}\le d$. For all $z,h,v$ with $h>0$,
+\begin{equation}\label{eq:mollbound}
+ f^{\e}(z,z+hw_v)\ge -hv^2-
+ \int_0^h (G_e(\cdot,v)*\varphi_\e)(z+rw_v)\dd r .
+\end{equation}
+In particular the vertical increment over duration $\tau$ lies between
+$-\tau\|M*\varphi_\e\|_\infty$ and zero. This estimate at fixed $\e$
+avoids any unproved diagonal continuity for $e$.
+
+Fix a finite $S$ as in \eqref{finite} and a slack $\delta>0$. Choose $\e$
+so that $f^{\e}(p_i,q_i)\le e(p_i,q_i)+\delta/3$ for all $i$.
+For $\tau>0$ put $a_i=(x_i,s_i-\tau)$ and $H_i(z)=f^{\e}(a_i,z)$ on
+the open half-plane after $a_i$. By continuity off the diagonal and the
+vertical estimate, for small enough $\tau$,
+\[
+ H_i(q_i)-H_i(p_i)\le e(p_i,q_i)+2\delta/3 .
+\]
+Convolve these functions in $z$ with a second common kernel $\psi$ of sufficiently
+small radius below $\tau/2$. The resulting $h_i=H_i*\psi$ satisfy the constraints
+with slack $\delta$. By superadditivity,
+$H_i(z+hw_v)-H_i(z)\ge f^{\e}(z,z+hw_v)$. Convolve, apply \eqref{eq:mollbound},
+divide by $h$ and let $h\downarrow0$. With $k=\varphi_\e*\psi$ this gives
+\[
+ h_{i,t}(z)+v h_{i,x}(z)\ge -v^2-(G_e(\cdot,v)*k)(z),\qquad z\in R_i .
+\]
+Thus $D_{P_h(z)}\le (G_e*k)(z,\cdot)$, with convolution only in spacetime.
+Lemma~\ref{lem:profiles} and Jensen give
+\[
+ \int\kappa(P_h(z))\dd z
+ \le\int\cK((G_e*k)(z,\cdot))\dd z
+ \le\int\cK(G_e(z,\cdot))\dd z .
+\]
+This is uniform in $R$. Pass to the limit in \eqref{finite}, then send
+$\delta\downarrow0$ using continuity of $J_S$ and take the supremum in $S$.
+Together with Section~\ref{sec:necessity} this proves Theorem~\ref{thm:domain}.\qed
+
+\section{Fixed sources and examples of finite and infinite rate}\label{sec:sources}
+\subsection{A criterion using source derivatives}
+Here is an equivalent formulation for use when the functions $z\mapsto e(p,z)$
+are easier to analyze than the short increments. It avoids the extension
+\eqref{eq:ext}. Enumerate $\Q^2=\{a_1,a_2,\ldots\}$, and let
+$H_i(z)=f(a_i,z)$ for $a_i\prec z$.
+
+\begin{theorem}[Source derivatives]\label{thm:source}
+The rate is finite exactly when the following three conditions hold.
+\begin{enumerate}
+\item For every $p$ there exist rational points $a_{i_j}\prec p$ tending to $p$
+with $f(a_{i_j},p)\to0$.
+\item On its open half-plane each $H_i$ is locally of bounded variation, with
+distributional derivatives
+\[
+ D_xH_i=b_i\dd z,\qquad D_tH_i=c_i\dd z+\mu_i,
+ \qquad b_i\in L^2_{\rm loc},\quad c_i\in L^1_{\rm loc},
+ \quad 0\le\mu_i\perp\dd z .
+\]
+\item The increasing limit below is integrable over spacetime.
+\[
+ k_e(z)=\lim_{m\to\infty}
+ \kappa\big((b_i(z),c_i(z))_{1\le i\le m,\ a_i\prec z}\big).
+\]
+\end{enumerate}
+When these hold, $\cI(e)=\int k_e(z)\dd z$.
+\end{theorem}
+\begin{proof}
+For necessity of the first condition use the single-pair bound
+$\Delta(p,q)^3\le12\cI(e)(t-s)$ from Section~\ref{sec:fan}.
+It gives vanishing loss for vertical approaches. At each positive
+time gap, approximate the earlier point by a rational point using
+continuity away from the diagonal. Only decay along the vertical
+line is needed.
+For completeness, this decay also follows directly from \eqref{finite} and \eqref{single}.
+For a pair of duration $h$ and any test function let
+$V=(h_{i,x}^2/4-h_{i,t})_+$ on its rectangle, zero outside.
+Then $\int V^{5/2}\le\cA/c_*$, with $\cA$ the total test cost.
+Integrate $h_{i,t}+u h_{i,x}\ge-u^2-V$ along the paths of
+Section~\ref{sec:necessity}, now with any $\eta>0$. H\"older gives
+\[
+ \Delta(p,q)\le \eta^2 h+C\eta^{-2/5}h^{1/5}(\cA/c_*)^{2/5}
+\]
+for all sufficiently large rectangles. Taking the infimum and limit,
+then $\eta=h^{-1/3}$, gives the required decay for vertical pairs.
+
+By superadditivity and Lemma~\ref{lem:deriv}, testing forward differences against
+nonnegative smooth functions yields, on the half-plane of $H_i$,
+\[
+ (D_t+vD_x)H_i\ge -(v^2+G_e(\cdot,v))\dd z,\qquad v\in\Q .
+\]
+For $v=0,1$ these derivatives are signed locally finite measures, because
+a positive distribution is a measure. Hence $H_i$ is locally of bounded
+variation. Taking all rational $v$ shows that the singular time derivative
+is nonnegative and the singular spatial derivative is zero. Indeed take
+densities of the two singular parts relative to the sum of their variations
+and let $v\to\pm\infty$. On the absolutely continuous parts,
+\[
+ (-v^2-vb_i-c_i)_+\le G_e(z,v),\qquad b_i^2/4\le c_i+M
+\]
+almost everywhere, where $M=\sup_v G_e(\cdot,v)\in L^{5/2}$.
+Consequently $b_i\in L^2_{\rm loc}$ and
+$k_e\le\cK(G_e)$ almost everywhere. Theorem~\ref{thm:domain} gives
+$\int k_e\le\cI(e)$.
+
+Conversely, for finitely many pairs choose one rational source just before
+each starting point as in condition 1. Their $H_i$ differences meet the
+thresholds with arbitrarily small slack by continuity. Convolve with a common
+smooth probability kernel of radius less than half the smallest time gap to
+these sources. At each $z$ the nonnegative singular time contributions
+can only reduce the cost because increasing $c$ lowers $D_{(b,c)}$. By joint
+convexity, the cost of the smoothed list at $z$ is at most the same
+convolution of $k_e$. Indeed all the selected sources for rectangles
+containing $z$ are active throughout the convolution ball, and repetitions
+are free. Integrate, let the slack vanish as in Section~\ref{sec:recovery},
+and take the supremum in $S$. This proves $\cI(e)\le\int k_e$.
+\end{proof}
+
+\subsection{Bounds using only the single-plane cost}
+For $G\in\cF$ we have
+\begin{equation}\label{eq:estimates}
+ c_*\sup_v G(v)^{5/2}\ \le\ \cK(G)\
+ \le\frac{16}{9}\,5^{5/2}c_*\int_\R G(v)^2\dd v .
+\end{equation}
+Only the upper bound needs proof. Fix a finite $P$ with $D_P\le G$ and
+write each nonzero cap as $(r_i^2-(v-u_i)^2)_+$. In order of decreasing
+$r_i$, retain the intervals $(u_i-r_i/2,u_i+r_i/2)$ disjoint from all
+previously retained intervals. Any discarded cap has center within $r_j$
+of a retained center $u_j$ with $r_j\ge r_i$. Its support is within $2r_j$
+of $u_j$. Thus $(5r_j^2-(v-u_j)^2)_+$ dominates it. By monotonicity and
+subadditivity the original cost is at most $5^{5/2}c_*\sum_j r_j^5$.
+On the disjoint retained intervals $G\ge3r_j^2/4$, so
+$\int G^2\ge(9/16)\sum_j r_j^5$. Take the supremum.
+
+Under \eqref{eq:dyadic}, integrability of $(\sup_vG_e)^{5/2}$ over spacetime is hence
+necessary and square integrability of $G_e$ over spacetime and velocity is
+sufficient. Neither bound assumes an explicit formula for $\kappa$ on lists.
+
+\subsection{A positive finite rate with exact metric composition}\label{sec:examples}
+Take $H\in C_c^1(\R^2)$ and define
+\begin{align*}
+ e_0(p,q)&=\min\{d(p,q),H(q)-H(p)\},\\
+ e_1(p,q)&=-\inf_{\gamma(s)=x,\ \gamma(t)=y}
+ \int_s^t \max\{\dot\gamma^2,-H_t(\gamma,r)-\dot\gamma H_x(\gamma,r)\}\dd r ,
+\end{align*}
+where $\gamma\in H^1([s,t])$. Then $e_1\le e_0\le d$, $e_1$ has exact
+metric composition by splitting paths, and
+\begin{equation}\label{eq:explicit}
+ \boxed{\displaystyle
+ \cI(e_1)=\cI(e_0)=c_*\int_{\R^2}(H_x^2/4-H_t)_+^{5/2}\dd z .}
+\end{equation}
+Indeed $e_0\in\cE$ by the minimum rule. For $e_1$ continuity away from zero
+duration follows by rescaling near-minimizing paths to a common unit time
+interval. Their $L^2$ velocities are bounded locally uniformly in the endpoints
+by straight-line comparison. An affine correction of the endpoints changes
+the rescaled velocities by a uniformly small constant. The integral changes
+by $o(1)$ uniformly on these paths, by uniform continuity of $\nabla H$,
+Cauchy--Schwarz and continuity of the positive duration factors. Interchanging
+the pairs gives continuity in both directions.
+For the short straight segment of velocity $v$ the average loss of $e_1$
+is bounded above by the line average of $D_{\nabla H}(v)$ and below by
+the average loss of $e_0$. Both tend to $D_{\nabla H(z)}(v)$.
+The line average bound implies \eqref{eq:dyadic} by Jensen. Apply
+Theorem~\ref{thm:domain} and Lemma~\ref{lem:profiles}. In particular a smooth bump
+with $H_t<0$ somewhere has strictly positive finite rate. Replacing $H$ by a
+finite family, with the minimum over the corresponding increments in $e_0$
+and the maximum over their negative directional derivatives in $e_1$, gives
+the same proof with integrand $\kappa((\nabla H_i)_i)$.
+
+\subsection{A singular loss with infinite rate}
+Let $C(t)$ be the Cantor staircase on $[0,1]$, continued constantly outside.
+Choose nonnegative smooth compactly supported cutoffs $\chi,\psi$ equal to
+one near $[0,1]$. Use $H(x,t)=-\chi(x)\psi(t)C(t)$ in the definition of
+$e_0$ above. Its ordinary derivatives are bounded and compactly supported
+where defined, so using only its almost everywhere derivatives would give
+a finite answer. Yet for $x\in[0,1]$ and small $h$ the vertical losses near
+$[0,1]$ are $(C(t+h)-C(t))/h$. Their time integral over that neighborhood
+is one by Fubini. They are supported in an $h$-neighborhood of the Cantor
+set, whose length tends to zero. H\"older forces the $L^{5/2}$ norms to
+diverge. Thus $\cI(e_0)=\infty$. The source test detects the same problem
+through singular decreases in time.
+
+\section{Scalar potentials and the finite-rate domain}\label{sec:scalar-domain}
+The constant that measures the worst discrepancy for finite data in
+Theorem~\ref{thm:ratio} has a second interpretation. It measures the
+cost of a unit local loss in \emph{every} velocity. This identifies
+exactly what the scalar lower bound \eqref{scalarineq} detects when
+all pairs are tested.
+
+\subsection{The least scalar majorant}
+Call $V\ge0$ in $L^{5/2}(\R^2)$ a scalar majorant of the loss if
+\begin{equation}\label{eq:major}
+ \Delta(z,z+hw_v)\le\int_0^h V(z+rw_v)\dd r
+ \quad\text{for a.e. }z,\quad h>0,\quad v\in\Q .
+\end{equation}
+The exceptional set may depend on the test. This convention makes the
+condition insensitive to null-set changes of $V$. Let
+$\cP(e)=c_*\inf\int V^{5/2}$ over such $V$. The infimum of the
+empty set is infinite.
+
+Let $\mathbf1$ denote the constant profile equal to one. By
+\eqref{eq:ext}, $\cK(\mathbf1)$ is the supremum of $\kappa(P)$ over
+lists of maximum depth at most one. The dilation in
+Section~\ref{sec:comparison} scales a list of positive maximum
+depth $A$ to unit depth and divides its cost by $A^{5/2}$.
+Consequently \eqref{eq:ridentity} and \eqref{eq:uniformlimit} give
+\begin{equation}\label{eq:beta}
+ \boxed{\displaystyle
+ \beta:=\frac{\cK(\mathbf1)}{c_*}
+ =R_{\rm loc}=R_{\rm sheet}=R_{\rm met}
+ =\lim_{L\to\infty}\frac{U_L}{c_*L}\in[1,\infty].}
+\end{equation}
+
+\begin{prop}[Scalar domination and the rate of a potential metric]\label{prop:domain}
+A scalar majorant exists exactly when \eqref{eq:dyadic} holds and
+$M=\sup_vG_e(\cdot,v)$ belongs to $L^{5/2}$. In this case $M$ is the least
+one almost everywhere and
+\[
+ \cP(e)=c_*\int M^{5/2}\le\cI(e).
+\]
+The following conclusions hold for the constant in \eqref{eq:beta}.
+\begin{enumerate}
+\item If $\beta<\infty$, a metric has finite rate exactly when it has a scalar
+majorant, and $\cP(e)\le\cI(e)\le\beta\,\cP(e)$.
+\item For every smooth compactly supported $V\ge0$, $V\not\equiv0$,
+the metric $e_V$ of \eqref{metric} satisfies
+\begin{equation}\label{eq:Vcost}
+ \cI(e_V)=\beta\,c_*\int V^{5/2}.
+\end{equation}
+Thus if $\beta=\infty$ even these scalar metrics have infinite rate,
+despite admitting a scalar majorant.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Jensen applied to \eqref{eq:major} gives \eqref{eq:dyadic}. Taking dyadic limits shows
+$G_e(\cdot,v)\le V$ for every rational $v$ almost everywhere, hence $M\le V$.
+Conversely Lemma~\ref{lem:deriv} shows that $M$ works if it is integrable to the
+required power. This proves the first assertion.
+
+For a constant $a>0$ the change $(b,c)\mapsto(\sqrt a\,b,ac)$ takes $D_P(v)$
+to $aD_P(v/\sqrt a)$ and multiplies the cost by $a^{5/2}$. It follows that
+$\cK(a\mathbf1)=\beta\,c_* a^{5/2}$, while $\cK(0)=0$. Since $G_e\le M$,
+monotonicity gives part 1.
+
+For $e_V$ the straight path proves \eqref{eq:major}.
+For a short segment of duration $h$ with fixed velocity $v$, a path within $h^2$ of the minimum has
+kinetic energy at most $h(v^2+\|V\|_\infty)+h^2$. By Cauchy--Schwarz it stays
+within $O(h)$ of its starting position, and its kinetic energy is at least
+$hv^2$. Uniform continuity gives $B^{e_V}_h(z,v)\to V(z)$, so the local profile
+is constant in velocity. Theorem~\ref{thm:domain} gives \eqref{eq:Vcost}.
+\end{proof}
+
+\subsection{Connection with finite scalar constraints}
+For smooth compactly supported $V\ge0$, condition~\eqref{eq:major} is equivalent
+to $e\ge e_V$ on all pairs. One implication uses the straight path. For the
+other, continuity extends \eqref{eq:major} to every starting point and velocity.
+Sum the resulting lower bounds for $e$ along polygonal paths by superadditivity,
+then approximate $H^1$ paths by polygons in $H^1$ and uniformly.
+
+\begin{prop}\label{prop:scalar-sup}
+For the finite scalar costs of Section~\ref{sec:ratio} we have
+\begin{equation}\label{eq:scalar-sup}
+ \cP(e)=\sup_{S\subset\cD\ {\rm finite}}P_S(e|_S).
+\end{equation}
+\end{prop}
+\begin{proof}
+First let $V$ be a scalar majorant and fix $S$. Convolving \eqref{eq:major} in $z$
+gives the same inequality for the smoothed metric $f^{\e}$ of
+Section~\ref{sec:recovery} and potential $V*\varphi_\e$. For this smooth
+bounded potential the polygon argument gives $e_{V*\varphi_\e}\le f^{\e}$.
+One may cut the potential off outside a sufficiently large box for the tests
+in $S$, since exiting paths already have arbitrarily high kinetic cost.
+Take $\e\downarrow0$, using continuity in the finite thresholds, which
+follows from convexity and finiteness. Jensen's inequality bounds the
+resulting cost by $c_*\int V^{5/2}$.
+
+Conversely, if the supremum is finite, take smooth potentials $V_n$ within $1/n$
+of the infima for $S_n$ from Section~\ref{sec:necessity}. Pass to a weak
+$L^{5/2}$ limit $V$ along a subsequence. For a tested segment each path in the shaded family
+of Figure~\ref{fig:paths} gives
+$hB^e_h\le h\eta^2+\int_0^h V_n(\gamma_\xi(r),t+r)\dd r$.
+Average and pass to the limit as in \eqref{eq:thin}, then let $\eta\downarrow0$.
+This gives \eqref{eq:major} first for rational durations, then for all durations
+by continuity of line integrals on almost every parallel line. Weak lower
+semicontinuity of the norm proves the reverse bound.
+\end{proof}
+
+\subsection{Open questions}
+Is the normalized limit $\beta$ in \eqref{eq:beta} finite?
+By Proposition~\ref{prop:domain}, finiteness is equivalent to the
+existence of a scalar majorant being sufficient for finite rate.
+If the limit is infinite, even a nonzero smooth compactly supported
+nonnegative potential gives a metric of infinite rate. This distinction
+is visible in the comparison functions \eqref{eq:models}.
+On $k$ disjoint caps of height one they give $c_*$ and $kc_*$,
+respectively, by Proposition~\ref{prop:comparison}.
+
+Does $\beta$ equal one? In that case $\cI(e)=\cP(e)$ for every
+metric $e$. Conversely, equality for even one $e_V$ with $V$ as
+in \eqref{eq:Vcost} would force $\beta=1$, since $G_{e_V}(z,v)=V(z)$.
+Even a single value $F(z)>1$ in \eqref{eq:upperF} would rule out
+this equality and give finite constraints with a strict excess over
+the scalar prediction.
+
+Is there a weak LDP with the upper bound restricted to compact sets
+and a lower bound for all open sets? The obstruction in
+Theorem~\ref{obstruction} uses a closed noncompact union. The
+present lower bound concerns decreasing open events and leaves
+open the cost of staying in an ordinary two-sided neighborhood.
+
+\begin{thebibliography}{GGH}
+\raggedright
+\bibitem[BGS]{BGS}
+R.~Basu, S.~Ganguly and A.~Sly,
+\emph{Delocalization of polymers in lower tail large deviation},
+\arx{1710.11623v1}.
+\bibitem[DDV]{DDV}
+S.~Das, D.~Dauvergne and B.~Vir\'ag,
+\emph{Upper tail large deviations of the directed landscape},
+\arx{2405.14924v1}.
+\bibitem[DOV]{DOV}
+D.~Dauvergne, J.~Ortmann and B.~Vir\'ag,
+\emph{The directed landscape}, \arx{1812.00309v7}.
+\bibitem[GGH]{GGH}
+S.~Ganguly, V.~Ginsburg and Z.~Himwich,
+\emph{Temperature chaos in directed polymers}, \arx{2607.18194v1}.
+\end{thebibliography}
+\end{document}
